@@ -37,11 +37,12 @@ function render(){
  $("rights").innerHTML=RIGHTS.map(r=>`<div class="row"><b>${esc(r.art)} — ${esc(r.en)}</b><p>${esc(r.ur)}</p></div>`).join("");
  $("institutions").innerHTML=INSTITUTIONS.map(i=>`<div class="row"><b>${esc(i.name)}</b> — ${esc(i.contact)}<p>${esc(i.ur)}</p></div>`).join("");
  $("emergency").innerHTML=EMERGENCY.map(e=>`<a class="card" href="tel:${e.num}" aria-label="${esc(e.label)} ${e.num}"><span>${esc(e.label)}</span><div class="num">${e.num}</div></a>`).join("");
+ if(window.renderHelp)renderHelp();
 }
 function show(id){
  const g=GUIDES.find(x=>x.id===id),t=T[lang];if(!g)return;
  $("detail").hidden=false;
- $("detail").innerHTML=`<button class="back" id="backBtn">${t.back}</button>
+ $("detail").innerHTML=`<button class="back" id="backBtn">${t.back}</button> <button class="chip speakBtn" type="button" onclick="speakText(document.getElementById('detail').innerText)">🔊 Sunen</button>
  <h3 tabindex="-1" id="detailH">${esc(guideTitle(g))}</h3><p class="muted">${esc(lang==="en"?g.ur:g.en)}</p>
  ${t.bodyNote?`<p class="muted">${esc(t.bodyNote)}</p>`:""}
  <div class="where"><b>${t.where}:</b> ${esc(g.where)}</div>
@@ -57,7 +58,7 @@ function startScenario(id){scen=SCENARIOS.find(s=>s.id===id);if(!scen)return;sce
 function renderScenario(){
  const n=scen.nodes[scenNode],t=T[lang];if(!n)return;
  const el=$("scenarioDetail");el.hidden=false;
- let h=`<button class="back" id="scenBack">${t.back}</button>
+ let h=`<button class="back" id="scenBack">${t.back}</button> <button class="chip speakBtn" type="button" onclick="speakText(document.getElementById('scenarioDetail').innerText)">🔊 Sunen</button>
  <h3 tabindex="-1" id="scenH"><span aria-hidden="true">${scen.icon}</span> ${esc(scenTitle(scen))}</h3><p class="muted">${t.step} ${scenStep}</p>
  ${t.bodyNote?`<p class="muted">${esc(t.bodyNote)}</p>`:""}
  <div class="where"><b>${t.sit}:</b> ${esc(n.say)}</div>

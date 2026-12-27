@@ -45,3 +45,36 @@ html[dir=rtl] .sayThis{border-left:0;border-right:5px solid #0b5d34}
 html[dir=rtl] #search{text-align:right}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 @media(prefers-contrast:more){.card,.row,.hero{border-color:#0b5d34}.muted,.card p,.hero p{color:#14231a}}
+
+/* Pictogram / complaint / sign help */
+.pictoGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px;margin-top:12px}
+.picto{position:relative}
+.pictoMain{width:100%;background:#fff;border:2px solid #0b5d34;border-radius:16px;padding:18px 8px;cursor:pointer;min-height:120px}
+.pictoIcon{display:block;font-size:52px;line-height:1.15}
+.pictoMain b{font-size:17px}
+.pictoSay{position:absolute;top:6px;inset-inline-end:6px;background:#eaf4ec;border:1px solid #0b5d34;border-radius:999px;width:44px;height:44px;font-size:18px;cursor:pointer}
+body.picto-big{font-size:20px}
+body.picto-big .pictoGrid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
+body.picto-big .pictoIcon{font-size:76px}
+body.picto-big .pictoMain{min-height:170px}
+body.picto-big .pictoMain b{font-size:22px}
+body.picto-big .card b,body.picto-big .choice{font-size:21px}
+.fldGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin:14px 0}
+.fld{display:grid;gap:6px;font-weight:700}
+.fld input,.fld textarea{padding:13px;border:2px solid #0b5d34;border-radius:12px;font-size:16px;font-family:inherit;font-weight:400;width:100%}
+.letter{background:#fff;border:2px solid #14231a;border-radius:12px;padding:18px;white-space:pre-wrap;font-family:inherit;font-size:16px;line-height:1.7;margin-top:14px}
+.letterBtns{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.letterBtns .chip{font-size:16px;padding:12px 18px}
+.signGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin:12px 0}
+.signCard{background:#fff;border:1px solid #dbe7dd;border-radius:14px;padding:14px;text-align:center}
+.signCard span{display:block;font-size:44px;line-height:1.2}
+.signCard p{margin:6px 0 0;color:#43584a;font-size:14px}
+.bigCard{background:#fff;border:4px solid #b3540b;border-radius:18px;padding:22px;text-align:center;margin-top:14px}
+.bigCardIcon{font-size:64px;line-height:1.1}
+.bigCardMain{font-size:30px;font-weight:800;margin:8px 0}
+.bigCard p{font-size:19px;line-height:1.6}
+#printArea{display:none}
+@media print{
+ body>*{display:none!important}
+ #printArea{display:block!important;white-space:pre-wrap;font-family:serif;font-size:14pt;line-height:1.8;padding:24px;color:#000}
+}

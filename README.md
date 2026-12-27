@@ -29,8 +29,13 @@ then it works fully offline. Browser menu → "Install app / Add to Home screen"
 - `data.js` — 35 guides, 10 rights, 16 institutions, 10 emergency numbers
 - `scenarios.js` — 21 scenarios, step-by-step choices (say/do/rights/next step)
 - `app.js` — search, categories, 3-language toggle + Urdu-script title maps, rendering
-- `styles.css` — mobile-first, RTL, focus-visible, reduced-motion, contrast
-- `sw.js` — offline cache (v5), cache-first
+- `help.js` — pictogram mode (16 big-icon tiles, tap-to-call/guide + 🔊),
+  voice read-aloud (speechSynthesis ur-PK/English, guide/scenario/letter),
+  5 complaint templates (FIR, FIA, police SSP, bijli, hospital — fill
+  name/CNIC/date, copy/WhatsApp share/print, data stays on phone),
+  sign help (PSL note, 10 common signs, officer show-card)
+- `styles.css` — mobile-first, RTL, focus-visible, reduced-motion, contrast, print letter only
+- `sw.js` — offline cache (v6), cache-first
 - `manifest.webmanifest` + `icons/` — installable PWA (192/512 any, 512 maskable,
   apple-touch 180, favicon 32 — verified PNG sizes)
 - `privacy.html` — privacy policy (no data collected, no permissions, no ads/login)

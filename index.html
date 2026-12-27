@@ -46,6 +46,12 @@
     <div id="cats" class="chips" role="group" aria-label="Categories"></div>
   </section>
 
+  <section aria-labelledby="pictoTitle"><h3 id="pictoTitle">Parhna nahi aata? Tasveer dabayen</h3>
+  <p class="muted" id="pictoText">Bari tasveer dabayen. Call wala number seedha call karega, baaki guide khulegi.</p>
+  <button id="pictoToggle" class="chip" type="button" aria-pressed="false">Bari tasveer mode</button>
+  <div id="pictos" class="pictoGrid"></div>
+  <p class="muted" id="voiceNote"></p></section>
+
   <section aria-labelledby="scenTitle"><h3 id="scenTitle">Abhi masla hai? Scenario chunen</h3>
   <p class="muted" id="scenText">Surat-e-haal chunen, app step by step batayegi kya kehna hai, kya karna hai, aap ka haq aur agla step. Offline bhi chalta hai.</p>
   <div id="scenarios" class="grid"></div></section>
@@ -55,6 +61,26 @@
   <p id="noResult" class="muted" hidden>Koi guide nahi mili. Doosra lafz likh kar dekhen.</p></section>
 
   <section id="detail" hidden aria-live="polite"></section>
+
+  <section aria-labelledby="compTitle"><h3 id="compTitle">Shikayat / Darkhwast likhen</h3>
+  <p class="muted" id="compText">Apni maloomat likhen, darkhwast khud ban jayegi.</p>
+  <div id="tplBtns" class="chips" role="group" aria-label="Darkhwast ki qisam"></div>
+  <div id="tplFields" class="fldGrid"></div>
+  <button id="makeBtn" class="choice" type="button">✍ Darkhwast banayen</button>
+  <pre id="letterOut" class="letter" hidden aria-live="polite"></pre>
+  <div id="letterBtns" class="letterBtns" hidden>
+    <button id="copyBtn" class="chip" type="button">📋 Copy karen</button>
+    <button id="shareBtn" class="chip" type="button">📤 Share / WhatsApp</button>
+    <button id="printBtn" class="chip" type="button">🖨 Print karen</button>
+    <button class="chip speakBtn" type="button" onclick="speakText(document.getElementById('letterOut').textContent)">🔊 Sunen</button>
+  </div></section>
+
+  <section aria-labelledby="signTitle"><h3 id="signTitle">Sun nahi sakte? Ishara madad</h3>
+  <p class="muted" id="signText"></p>
+  <div id="signs" class="signGrid"></div>
+  <p class="muted">Note: Upar walay aam ishare hain samjhane ke liye, asal Pakistan Sign Language (PSL) seekhne ke liye PSL dictionary ya Deaf Reach jaisi tanzeem se rabta karen. Naam aur mobile upar darkhwast walay khanon me likhen, phir card banayen.</p>
+  <button id="cardBtn" class="choice" type="button">🪪 Officer ko dikhane wala card banayen</button>
+  <div id="officerCard" hidden aria-live="polite"></div></section>
 
   <section aria-labelledby="rightsTitle"><h3 id="rightsTitle">Constitution — Bunyadi Haqooq</h3><div id="rights" class="list"></div></section>
   <section aria-labelledby="instTitle"><h3 id="instTitle">Sarkari Idaray</h3><div id="institutions" class="list"></div></section>
@@ -67,5 +93,6 @@
 </main>
 <footer id="footText">Pakistan Guide • Offline-first • Koi data collect nahi hota</footer>
 <noscript><p style="padding:16px">Is app ke liye JavaScript on karen. Emergency: Police 15, Rescue 1122, Aurat helpline 1099, Bacha helpline 1121, FIA Cyber Crime 1991.</p></noscript>
-<script src="data.js"></script><script src="scenarios.js"></script><script src="app.js"></script>
+<pre id="printArea" aria-hidden="true"></pre>
+<script src="data.js"></script><script src="scenarios.js"></script><script src="app.js"></script><script src="help.js"></script>
 </body></html>
