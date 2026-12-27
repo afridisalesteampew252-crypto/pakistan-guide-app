@@ -35,7 +35,7 @@ then it works fully offline. Browser menu → "Install app / Add to Home screen"
   name/CNIC/date, copy/WhatsApp share/print, data stays on phone),
   sign help (PSL note, 10 common signs, officer show-card)
 - `styles.css` — mobile-first, RTL, focus-visible, reduced-motion, contrast, print letter only
-- `sw.js` — offline cache (v6), cache-first
+- `sw.js` — offline cache (v7), cache-first
 - `manifest.webmanifest` + `icons/` — installable PWA (192/512 any, 512 maskable,
   apple-touch 180, favicon 32 — verified PNG sizes)
 - `privacy.html` — privacy policy (no data collected, no permissions, no ads/login)
@@ -68,3 +68,20 @@ apne emergency numbers. Pakistan pehla mulk hai, model yahi rahega.
 2. Full Urdu-script body text; phir Pashto.
 3. Play Store: TWA AAB (Bubblewrap/PWABuilder), 12 testers / 14 din closed test.
 4. Custom domain jab budget approve ho (abhi free vercel.app).
+
+
+## Mera Pakistan + Overseas Pakistani (sources, checked 27 Dec 2026)
+Section in `mera.js`: tourism places, hospitality, hardworking people,
+overseas salam, remittance, NICOP, passport renewal abroad, voting,
+investment/Roshan Digital Account, watan wapas, embassy help, helplines.
+Easy Roman Urdu body, Urdu-script/English headings, fully offline.
+
+Web research sources used:
+- Tourism places/seasons: https://pakembassytashkent.org.pk/best-places-to-visit-in-pakistan/
+- PTDC motels/places: https://en.wikipedia.org/wiki/PTDC
+- Sohni Dharti remittance points (NICOP/passport renewal): https://askaribank.com/personal/sohni-dharti-remittance-program
+- Overseas rights, NICOP, passport, voting (Elections Act s.94 pilot): https://guidepakistan.com/overseas-pakistanis/what-rights-do-overseas-pakistanis-have-in-pakistan
+- NICOP/POC, remittance, institutions: https://dailylife.pk/life-in-pakistan/overseas-pakistanis-guide/
+- NICOP apply online Pak-ID: https://www.urdupoint.com/business/guides/nicop-guide-overseas-pakistanis.html
+
+Note: fees/rules change — confirm at NADRA / passport office / ECP / embassy.

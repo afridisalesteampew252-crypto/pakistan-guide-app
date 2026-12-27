@@ -37,7 +37,7 @@ function render(){
  $("rights").innerHTML=RIGHTS.map(r=>`<div class="row"><b>${esc(r.art)} — ${esc(r.en)}</b><p>${esc(r.ur)}</p></div>`).join("");
  $("institutions").innerHTML=INSTITUTIONS.map(i=>`<div class="row"><b>${esc(i.name)}</b> — ${esc(i.contact)}<p>${esc(i.ur)}</p></div>`).join("");
  $("emergency").innerHTML=EMERGENCY.map(e=>`<a class="card" href="tel:${e.num}" aria-label="${esc(e.label)} ${e.num}"><span>${esc(e.label)}</span><div class="num">${e.num}</div></a>`).join("");
- if(window.renderHelp)renderHelp();
+ if(window.renderHelp)renderHelp();if(window.renderMera)renderMera();
 }
 function show(id){
  const g=GUIDES.find(x=>x.id===id),t=T[lang];if(!g)return;
