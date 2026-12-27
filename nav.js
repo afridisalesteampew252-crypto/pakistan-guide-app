@@ -55,6 +55,7 @@ function build(){
  // Home: hero, tasveer, mulk updates, emergency
  move("home",document.querySelector(".hero"));
  move("home",$("quick60Section"));
+ move("home",$("bettingSection"));
  move("home",sectionOf("pictoTitle"));
  move("home",$("mulkSection"));
  move("home",sectionOf("emgTitle"));

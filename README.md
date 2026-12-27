@@ -129,3 +129,14 @@ Islam (amanat/insaf, safai), humanity (padosi, respect), modern problems
 (fake news, online scam/blackmail, climate, mind health). Har card: Know /
 Do today / Don't + Roman Urdu one-liner. Topic filter chips, swipe row.
 Headings chhe zabanon me, body easy English. Offline cache v21.
+
+## Betting Apps Warning (27 Dec 2026)
+Home section (`betting.js`, 60-second cards ke baad): law risk (Prevention
+of Gambling Act 1977 + provincial ordinances 1978, PECA s.37 PTA blocking,
+NCCIA promoter action 2025), Islam (Quran 5:90-91, 2:219), money loss,
+addiction signs, ads ka jaal, bachay/family. Report steps: platform report,
+NCCIA 1799 / complaint.nccia.gov.pk, PTA complaint.pta.gov.pk / 0800-55055,
+bank/wallet dispute; copy-ready complaint text button. Block steps phone par.
+Help: 1166, Umang 0311-7786264, hospital psychiatry — note Pakistan me alag
+national gambling helpline nahi. Headings chhe zabanon me, body easy English
++ Roman Urdu one-liner. Offline cache v22. General information, not legal advice.
