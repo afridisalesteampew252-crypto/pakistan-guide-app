@@ -42,3 +42,4 @@ function renderMera(){
   <p class="muted">Note: Fees aur rules badal sakte hain — NADRA, passport office, ECP aur embassy ki official maloomat se confirm karen.</p>`;
 }
 window.renderMera=renderMera;
+renderMera();

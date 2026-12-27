@@ -47,3 +47,4 @@ function renderFamous(){
   <h4>${t.prov}</h4><div class="list">${PROVINCES.map(p=>`<div class="row"><b>${p[0]}</b><p>${p[1]}</p></div>`).join("")}</div>`;
 }
 window.renderFamous=renderFamous;
+renderFamous();
