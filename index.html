@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ur"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pakistan Guide — Aam Aadmi Rehnuma</title>
+<meta name="description" content="Offline guide: haqooq, sarkari idaray aur roz ke maslon ka hal. Easy Urdu / English.">
+<meta name="theme-color" content="#0b5d34">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="styles.css">
+</head><body>
+<header>
+  <div class="brand"><span class="flag" aria-hidden="true">☪</span><div><h1>Pakistan Guide</h1><p id="tagline">Aam aadmi rehnuma — offline bhi chalta hai</p></div></div>
+  <button id="langBtn" type="button">English</button>
+</header>
+<main>
+  <section class="hero">
+    <h2 id="heroTitle">Masla kya hai?</h2>
+    <p id="heroText">Neeche apna masla chunen. Haq, documents, kahan jana hai aur mana kare to agla step — sab easy words me.</p>
+    <input id="search" type="search" placeholder="Search: FIR, CNIC, bijli, passport…" autocomplete="off">
+    <div id="cats" class="chips"></div>
+  </section>
+
+  <section><h3 id="scenTitle">Abhi masla hai? Scenario chunen</h3>
+  <p class="muted" id="scenText">Surat-e-haal chunen, app step by step batayegi kya kehna hai, kya karna hai, aap ka haq aur agla step. Offline bhi chalta hai.</p>
+  <div id="scenarios" class="grid"></div></section>
+  <section id="scenarioDetail" hidden></section>
+
+  <section><h3 id="guidesTitle">Guides</h3><div id="guides" class="grid"></div>
+  <p id="noResult" class="muted" hidden>Koi guide nahi mili. Doosra lafz likh kar dekhen.</p></section>
+
+  <section id="detail" hidden></section>
+
+  <section><h3 id="rightsTitle">Constitution — Bunyadi Haqooq</h3><div id="rights" class="list"></div></section>
+  <section><h3 id="instTitle">Sarkari Idaray</h3><div id="institutions" class="list"></div></section>
+  <section><h3 id="emgTitle">Emergency Numbers</h3><div id="emergency" class="grid emg"></div></section>
+
+  <section class="note">
+    <strong>Disclaimer:</strong> Ye app sirf aam maloomat aur rehnumai ke liye hai, qanooni mashwara (legal advice) nahi.
+    Fees aur rules badal sakte hain — hamesha official office / website se confirm karen. Mushkil case me wakeel se mashwara karen.
+    <br><a href="privacy.html">Privacy Policy</a>
+  </section>
+</main>
+<footer>Pakistan Guide • Offline-first • Koi data collect nahi hota</footer>
+<script src="data.js"></script><script src="scenarios.js"></script><script src="app.js"></script>
+</body></html>
