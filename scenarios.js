@@ -334,6 +334,280 @@ const SCENARIOS=[
  s3:{say:"Boss kar raha hai ya committee sun nahi rahi.",do:["Federal Ombudsman FOSPAH ko online/muft shikayat karen","1099 helpline se rehnumai len","Nokri se nikalen to ye bhi shikayat me likhen, qanoon mana karta hai"],sayThis:"Me FOSPAH ko shikayat kar rahi hun, saboot mere pas hai.",choices:[
    {label:"Shikayat kar di",next:"end-ok"}]},
  "end-ok":{end:true,say:"Shikayat karna aap ka haq hai, sharm ki baat nahi. Saboot sambhalen, har cheez likhi hui rakhen.",do:["Receiving copies sambhalen","Bharose walay saathi ko bataen"]}
+ }},
+{id:"load-shedding",icon:"🔌",title:"Load shedding bohat zyada",sub:"Bijli ghanton band, schedule se zyada",
+ rights:["Schedule se zyada bandish par shikayat ka haq hai","Complaint number lena haq hai","Transformer kharab ho to muft marammat company ki zimmedari hai"],
+ policeRights:null,fines:null,start:"s1",nodes:{
+ s1:{say:"Bijli schedule se zyada band hai, ghar me mareez/bacha pareshan hai.",do:["Pehle check karen sirf aap ke ghar ki hai ya poori gali ki","Meter/breaker check karen","Waqt note karen kab gayi, kab ayi"],sayThis:"Hamari gali ki bijli itne ghante se band hai, wajah aur waqt bataen.",choices:[
+   {label:"Poori gali ki band hai",next:"s2"},{label:"Sirf mere ghar ki band hai",next:"s3"},{label:"Transformer se awaz / aag ayi hai",next:"s4"}]},
+ s2:{say:"Poori gali/mohallay ki bijli band hai.",do:["118 helpline par call karen, complaint number len","App/website par bhi complaint darj karen","Mareez ho to bataen, pehle bahali ki darkhwast karen"],sayThis:"Complaint number de dein, bijli kab aye gi ye bhi bata dein.",choices:[
+   {label:"Bijli aa gayi",next:"end-ok"},{label:"Ghante guzar gaye, nahi ayi",next:"s5"}]},
+ s3:{say:"Sirf aap ke ghar ki bijli band hai.",do:["Ghar ka breaker aur meter check karen","Bill bhara hai to raseed rakhen","Lineman ko raseed ke baghair paisay na den, 118 complaint karen"],sayThis:"Sirf mere ghar ki bijli band hai, bill bhara hua hai. Complaint number de dein.",choices:[
+   {label:"Bijli aa gayi",next:"end-ok"}]},
+ s4:{say:"Transformer se dhuwan, awaz ya aag aa rahi hai.",do:["Foran door ho jayen, taar ko haath na lagayen","1122 aur 118 par call karen","Logon ko door rakhen, paani na dalen"],sayThis:"Transformer me aag hai, foran team bhejen. Hum door kharay hain.",choices:[
+   {label:"Team aa gayi",next:"end-ok"}]},
+ s5:{say:"Complaint ke baad bhi bijli nahi ayi.",do:["XEN office likhi shikayat, receiving len","NEPRA ko online shikayat karen, complaint number lagayen","Mohallay ke log mil kar ek darkhwast den, asar zyada hota hai"],sayThis:"Itne ghante ho gaye, complaint number ye hai. Aaj hi hal karen.",choices:[
+   {label:"Bijli bahal ho gayi",next:"end-ok"}]},
+ "end-ok":{end:true,say:"Bijli aa gayi. Complaint number sambhalen. UPS/generator me petrol ehtiyat se, band kamre me generator kabhi na chalayen, dhuwan jaan le sakta hai.",do:["Complaint number note rakhen","Mareez ke liye torch aur paani pehle se rakhen"]}
+ }},
+{id:"water-shortage",icon:"💧",title:"Paani nahi aa raha",sub:"Nal khushk, tanker mehenga",
+ rights:["Saaf paani bunyadi zaroorat hai, WASA/municipal ko shikayat ka haq hai","Complaint number lena haq hai","Ganda paani aye to test ki darkhwast kar sakte hain"],
+ policeRights:null,fines:null,start:"s1",nodes:{
+ s1:{say:"Ghar me paani nahi aa raha ya bohat kam/ganda aa raha hai.",do:["Check karen poori gali ka masla hai ya sirf aap ka","Motor/valve aur tanki check karen","Waqt aur din note karen"],sayThis:"Hamari gali me paani nahi aa raha, complaint number de dein.",choices:[
+   {label:"Poori gali ka paani band hai",next:"s2"},{label:"Paani ganda / badboo wala hai",next:"s3"},{label:"Tanker wala zyada paisay mang raha hai",next:"s4"}]},
+ s2:{say:"Poori gali ka paani band hai.",do:["WASA/municipal helpline par complaint karen, number len","Likhi darkhwast mohallay ke logon ke sign ke saath den","Masjid/school ke nal se waqti paani len, zaya na karen"],sayThis:"Complaint number ye hai, paani kab aye ga bata dein.",choices:[
+   {label:"Paani aa gaya",next:"end-ok"},{label:"Din guzar gaye",next:"s5"}]},
+ s3:{say:"Paani ganda, rang wala ya badboo wala aa raha hai.",do:["Ye paani peene ke liye na use karen, ubal kar bhi chemical nahi jata","Botal me sample bhar kar WASA office den, test ki darkhwast karen","Bachay/mareez ko saaf paani dein"],sayThis:"Paani ganda aa raha hai, ye sample hai. Test kar ke bataen aur line theek karen.",choices:[
+   {label:"Line theek ho gayi",next:"end-ok"}]},
+ s4:{say:"Tanker wala majboori dekh kar zyada paisay mang raha hai.",do:["Rate pehle tay karen, raseed mangen","Municipal/WASA ke saste tanker ki maloomat len","Mohallay walay mil kar tanker mangwayen, kharcha bant jayega"],sayThis:"Rate tay kar ke raseed de dein, zyada paisay nahi de sakta.",choices:[
+   {label:"Paani mil gaya",next:"end-ok"}]},
+ s5:{say:"Shikayat ke baad bhi paani nahi aya.",do:["DC office / Citizen Portal par shikayat karen, number lagayen","Councilor/MNA office me likhi darkhwast den","Har shikayat ki tareekh aur number sambhalen"],sayThis:"Itne din se paani band hai, complaint number ye hai. Foran hal karen.",choices:[
+   {label:"Paani bahal ho gaya",next:"end-ok"}]},
+ "end-ok":{end:true,say:"Paani aa gaya. Tanki saaf rakhen, paani zaya na karen — paani zindagi hai.",do:["Tanki ka dhakkan band rakhen","Nal leak ho to theek karwayen"]}
+ }},
+{id:"gas-problem",icon:"🔥",title:"Gas band / bill zyada / leak",sub:"Sui gas ka masla hai",
+ rights:["Gas leak par foran muft emergency team ka haq hai (1199)","Ghalat bill ki durustgi ka haq hai","Complaint number lena haq hai"],
+ policeRights:null,fines:null,start:"s1",nodes:{
+ s1:{say:"Gas band hai, bill zyada aya hai, ya gas ki boo aa rahi hai.",do:["Boo aye to pehle khirkiyan kholen, aag/switch na jalayen","Meter reading ki photo len"],sayThis:"Gas ka masla hai, complaint number de dein.",choices:[
+   {label:"Gas ki boo / leak hai",next:"s2"},{label:"Gas band / pressure kam hai",next:"s3"},{label:"Bill zyada aya hai",next:"s4"}]},
+ s2:{say:"Gas ki boo aa rahi hai, leak ka shak hai. Ye jaan ka khatra hai.",do:["Foran main valve band karen agar mehfooz ho","Aag, machis, bijli switch bilkul na chalayen","Sab ko bahar nikalen, 1199 par call karen"],sayThis:"Gas leak hai, hum bahar hain. Foran team bhejen.",choices:[
+   {label:"Team aa gayi, leak theek ho gaya",next:"end-ok"}]},
+ s3:{say:"Gas band hai ya pressure itna kam hai ke khana nahi banta.",do:["1199 / company helpline par complaint karen, number len","Check karen poori gali ka masla hai ya sirf aap ka","Cylinder use karen to bahar/hawadar jagah rakhen, leak check sabun ke paani se karen"],sayThis:"Gas pressure kam hai, complaint number de dein.",choices:[
+   {label:"Gas aa gayi",next:"end-ok"}]},
+ s4:{say:"Bill zyada aya hai, reading ghalat lagti hai.",do:["Meter reading ki tareekh wali photo len","Office me likhi darkhwast, receiving len","Purane bill saath rakhen, complaint number len"],sayThis:"Reading ghalat hai, bill theek kar ke naya bill de dein.",choices:[
+   {label:"Bill theek ho gaya",next:"end-ok"},{label:"Koi sun nahi raha",next:"s5"}]},
+ s5:{say:"Office me koi sun nahi raha.",do:["Baray officer ko likhi shikayat bhejen","OGRA ko online shikayat karen, complaint number lagayen"],sayThis:"Meri shikayat par receiving de dein, me OGRA ko bhi likhunga.",choices:[
+   {label:"Masla hal ho gaya",next:"end-ok"}]},
+ "end-ok":{end:true,say:"Masla hal ho gaya. Raat ko sone se pehle choolha band check karen, gas leak me aag kabhi na jalayen.",do:["1199 number save rakhen","Bill aur raseed sambhalen"]}
+ }},
+{id:"rent-landlord",icon:"🏠",title:"Makan malik tang karta hai",sub:"Kiraya, advance, zabardasti nikalna",
+ rights:["Zabardasti ghar se nahi nikala ja sakta, court ka hukam lazmi hai","Bijli/paani band karna ghair qanooni dabao hai","Advance ki raseed aur likha agreement haq hai"],
+ policeRights:["Jhagra ho to aman ke liye aa sakti hai, kiraya ka faisla court karti hai"],
+ fines:null,start:"s1",nodes:{
+ s1:{say:"Makan malik kiraya barha raha hai, nikalne ki dhamki de raha hai ya advance wapas nahi kar raha.",do:["Agreement ho to parhen, na ho to ab likha karwayen","Har kiraya raseed/bank se den, cash bina raseed na den","Baat izzat se karen, gawah rakhen"],sayThis:"Sir, baat agreement ke mutabiq karen. Jo tay ho likh kar de dein.",choices:[
+   {label:"Zabardasti nikal raha hai / taala laga diya",next:"s2"},{label:"Advance wapas nahi kar raha",next:"s3"},{label:"Kiraya achanak bohat barha diya",next:"s4"}]},
+ s2:{say:"Zabardasti nikal raha hai, taala laga diya ya bijli/paani band kar diya.",do:["15 par call karen, ye zabardasti hai","Samaan ki list aur photo banayen","Rent Controller court me darkhwast den, wakeel madad karega"],sayThis:"Me kirayedar hun, zabardasti nikala ja raha hai. Court ke baghair nahi nikala ja sakta.",choices:[
+   {label:"Police / court se madad mili",next:"end-ok"}]},
+ s3:{say:"Ghar chor diya, advance wapas nahi mil raha.",do:["Agreement aur raseed dikha kar likha mutalba karen","Ghar ki halat ki photo rakhen, nuqsan ka hisaab likha len","Na mile to Rent Controller / civil court darkhwast karen"],sayThis:"Advance itna hai, nuqsan ka hisaab likh kar baaki wapas kar dein.",choices:[
+   {label:"Advance mil gaya / court gaya",next:"end-ok"}]},
+ s4:{say:"Kiraya achanak bohat zyada barha diya hai.",do:["Agreement me barhane ki shart check karen","Izzat se baat karen, waqt mangen","Na mane to Rent Controller court me kiraya tay karwane ki darkhwast ho sakti hai"],sayThis:"Sir, itna izafa mushkil hai. Agreement ke mutabiq karen ya waqt de dein.",choices:[
+   {label:"Baat tay ho gayi",next:"end-ok"}]},
+ "end-ok":{end:true,say:"Masla hal ho gaya. Hamesha likha agreement aur raseed rakhen — yehi aap ki hifazat hai.",do:["Agreement ki copy mobile me rakhen","Kiraya bank se den"]}
+ }},
+{id:"job-fraud",icon:"💼",title:"Nokri ke naam par fraud",sub:"Fees mangi ja rahi hai, bahar bhejne ka wada",
+ rights:["Asal nokri par fees nahi mangi jati, pehle check ka haq hai","Bahar ki nokri sirf licensed agent se, Protector stamp lazmi hai","Fraud par FIA/police shikayat ka haq hai"],
+ policeRights:["FIA fraud agent ke khilaf karwai kar sakti hai, saboot den"],
+ fines:null,start:"s1",nodes:{
+ s1:{say:"Nokri ka wada hai lekin pehle fees, training paisay ya passport manga ja raha hai.",do:["Paisay aur asal passport/CNIC bilkul na den","Company ka naam, pata, website khud check karen","Offer letter likha mangen, zabani wada na manen"],sayThis:"Pehle offer letter aur company ki tafseel de dein, fees nahi de sakta.",choices:[
+   {label:"Bahar mulk bhejne ka wada hai",next:"s2"},{label:"Paisay de diye hain",next:"s3"},{label:"Online nokri, ghar baithe paisay ka lalach",next:"s4"}]},
+ s2:{say:"Bahar mulk nokri ka wada hai, agent paisay mang raha hai.",do:["Agent ka licence BEOE (Bureau of Emigration) se check karen","Visa aur contract par Protector of Emigrants ki stamp lazmi hai","Paisay bank se den, raseed len, cash na den"],sayThis:"Apna licence number de dein, me BEOE se check karunga. Protector stamp ke baghair nahi jaunga.",choices:[
+   {label:"Agent licensed nikla, sab likha mil gaya",next:"end-ok"},{label:"Licence nahi hai",next:"s3"}]},
+ s3:{say:"Paisay de diye, nokri nahi mili, banda taal raha hai.",do:["Raseed, messages, number save karen","FIA / police me likhi shikayat karen","Doosron ko bhi bataen taake wo bach jayen"],sayThis:"Mere paisay fraud se liye gaye hain, ye saboot hai. Shikayat darj karen.",choices:[
+   {label:"Shikayat darj ho gayi",next:"end-ok"}]},
+ s4:{say:"Online nokri: pehle paisay lagao, phir kamai — ye aksar fraud hota hai.",do:["Pehle paisay mangne wali nokri se bachen","Task/like/review ke paisay wala kaam betting jaisa jaal hai","Account number kisi ko na den, OTP bilkul na den"],sayThis:"Me pehle paisay nahi dunga. Asal nokri fees nahi mangti.",choices:[
+   {label:"Mana kar diya, block kar diya",next:"end-ok"}]},
+ "end-ok":{end:true,say:"Aap bach gaye. Yaad rakhen: asal nokri aap ko paisay deti hai, aap se pehle nahi leti.",do:["Har offer likha len","Shak ho to pehle check karen"]}
+ }},
+{id:"school-admission",icon:"🎒",title:"School admission ka masla",sub:"Dakhla nahi mil raha / fees zyada",
+ rights:["Article 25-A: 5 se 16 saal muft aur lazmi taleem sarkari school me haq hai","Sarkari school me admission fees nahi hoti","Inkaar par Education office shikayat ka haq hai"],
+ policeRights:null,fines:null,start:"s1",nodes:{
+ s1:{say:"Bachay ka dakhla nahi ho raha ya fees/donation manga ja raha hai.",do:["B-Form / birth certificate aur walid ka CNIC le jayen","Sarkari school me pehle koshish karen, muft hai","Head teacher se izzat se baat karen"],sayThis:"Mere bachay ka dakhla kar dein, ye B-Form aur CNIC hai.",choices:[
+   {label:"Seat nahi hai keh rahe hain",next:"s2"},{label:"Donation / fees mang rahe hain",next:"s3"},{label:"Private school fees bohat zyada hai",next:"s4"}]},
+ s2:{say:"Sarkari school keh raha hai seat nahi hai.",do:["Qareebi doosray sarkari school me jayen","District Education office me likhi darkhwast den","Bachay ko ghar na bithayen, taleem us ka haq hai"],sayThis:"Seat na ho to qareebi school me dakhla karwa dein, darkhwast par receiving de dein.",choices:[
+   {label:"Dakhla ho gaya",next:"end-ok"}]},
+ s3:{say:"Dakhle ke liye donation ya fees mangi ja rahi hai.",do:["Sarkari school me ye mana hai, paisay na den","Naam aur baat note karen","Education office / Citizen Portal shikayat karen"],sayThis:"Sarkari school me dakhla muft hai. Me Education office shikayat karunga.",choices:[
+   {label:"Dakhla muft ho gaya",next:"end-ok"}]},
+ s4:{say:"Private school ki fees bohat zyada hai, har saal barhti hai.",do:["Fees ka likha schedule mangen","Achanak izafe par school se likha jawab mangen","Private Schools Regulatory Authority ko shikayat ho sakti hai"],sayThis:"Fees izafe ki wajah likh kar de dein, schedule bhi de dein.",choices:[
+   {label:"Baat tay ho gayi / shikayat kar di",next:"end-ok"}]},
+ "end-ok":{end:true,say:"Dakhla ho gaya, Alhamdulillah. Bachay ko roz school bhejen, khaas tor par betiyon ko — taleem sab ka haq hai.",do:["B-Form aur school card sambhalen","Teacher se rabta rakhen"]}
+ }},
+{id:"cnic-nadra",icon:"🪪",title:"CNIC ka masla — NADRA",sub:"CNIC nahi ban raha / ghalti hai / gum gaya",
+ rights:["CNIC har baligh shehri ka haq hai","Ghalti durust karwana haq hai","Raseed aur tracking number lena haq hai"],
+ policeRights:null,fines:["Fees category par hai, NADRA office/website se confirm karen","Agent ko paisay na den, seedha NADRA jayen"],
+ start:"s1",nodes:{
+ s1:{say:"CNIC nahi ban raha, naam/tareekh ghalat hai, ya CNIC gum gaya hai.",do:["B-Form, walidain ke CNIC, nikah ho to marriage certificate le jayen","Subah jaldi NADRA centre jayen, token len","Agent ke chakkar me na paren"],sayThis:"Mera CNIC banana / theek karna hai, ye kagaz hain. Token de dein.",choices:[
+   {label:"Kagaz kam hain keh rahe hain",next:"s2"},{label:"CNIC gum gaya hai",next:"s3"},{label:"Naam / tareekh ghalat hai",next:"s4"}]},
+ s2:{say:"NADRA keh raha hai kagaz kam hain.",do:["Jo kagaz manga hai likh kar le len","Union Council se birth/marriage certificate banwayen","Phir dobara jayen, purani raseed saath rakhen"],sayThis:"Jo kagaz chahiye likh kar de dein, me le kar aunga.",choices:[
+   {label:"Kagaz mukammal, CNIC ban raha hai",next:"end-ok"}]},
+ s3:{say:"CNIC gum gaya hai.",do:["Foran police me gumshudgi report karen, copy len","NADRA ja kar duplicate ki darkhwast den","Bank/SIM walon ko bhi bataen taake ghalat istemal na ho"],sayThis:"Mera CNIC gum gaya hai, ye police report hai. Duplicate bana dein.",choices:[
+   {label:"Duplicate ki darkhwast ho gayi",next:"end-ok"}]},
+ s4:{say:"CNIC par naam, walid ka naam ya tareekh-e-paidaish ghalat hai.",do:["Sahi saboot le jayen: B-Form, school certificate, birth certificate","NADRA me correction ki darkhwast den, raseed len","Har jagah ek jaisa naam rakhen, warna bank/nokri me masla hoga"],sayThis:"CNIC me ye ghalti hai, ye saboot hai. Theek kar dein.",choices:[
+   {label:"Correction ho gayi",next:"end-ok"}]},
+ "end-ok":{end:true,say:"Kaam ho gaya. CNIC ki photo mobile me rakhen, asal CNIC kisi ko na den, sirf copy den.",do:["Tracking number sambhalen","CNIC copy par maqsad likh kar den"]}
+ }},
+{id:"passport-delay",icon:"🛂",title:"Passport late / nahi ban raha",sub:"Passport office ke chakkar",
+ rights:["Passport har shehri ka haq hai, fees official hai","Tracking number se halat maloom karna haq hai","Agent ko paisay dena lazmi nahi"],
+ policeRights:null,fines:["Fees pages aur muddat par hai, passport office se confirm karen"],
+ start:"s1",nodes:{
+ s1:{say:"Passport banne me der ho rahi hai ya office taal raha hai.",do:["CNIC asal aur copy le jayen","Fees bank me jama karen, challan sambhalen","Tracking number lazmi len"],sayThis:"Mera passport banana hai, tracking number de dein.",choices:[
+   {label:"Mahinay guzar gaye, nahi aya",next:"s2"},{label:"Agent paisay mang raha hai",next:"s3"},{label:"Naam / tafseel ghalat chhap gayi",next:"s4"}]},
+ s2:{say:"Mahinay guzar gaye, passport nahi aya.",do:["Tracking number se online/office halat check karen","Passport office ke incharge ko likhi darkhwast den","DGIP helpline par shikayat karen, number note karen"],sayThis:"Itne mahine ho gaye, tracking number ye hai. Wajah likh kar de dein.",choices:[
+   {label:"Passport mil gaya / tareekh mil gayi",next:"end-ok"}]},
+ s3:{say:"Agent keh raha hai paisay do, jaldi banwa dunga.",do:["Agent ko paisay na den, seedha office jayen","Urgent fees official bank challan se hoti hai","Koi rishwat mange to naam note kar ke shikayat karen"],sayThis:"Me official fees bank me dunga, agent ko paisay nahi dunga.",choices:[
+   {label:"Official tareeqay se ban gaya",next:"end-ok"}]},
+ s4:{say:"Passport par naam ya tafseel ghalat hai.",do:["Foran office ja kar correction ki darkhwast den","CNIC ke mutabiq sahi tafseel dikhayen","Ghalat passport se safar na karen, wapas bheja ja sakta hai"],sayThis:"Passport me ye ghalti hai, CNIC ke mutabiq theek kar dein.",choices:[
+   {label:"Correction ho gayi",next:"end-ok"}]},
+ "end-ok":{end:true,say:"Passport mil gaya. Photo mobile me rakhen, asal passport mehfooz jagah rakhen, kisi agent ko na den.",do:["Expiry date note karen","Copy ghar par bhi rakhen"]}
+ }},
+{id:"driving-licence",icon:"🚗",title:"Driving licence banwana hai",sub:"Learner se permanent tak",
+ rights:["Licence har eligible shehri ka haq hai, fees official hai","Test me fail hon to dobara mauqa milta hai","Agent ke baghair khud ban sakta hai"],
+ policeRights:["Traffic police test le sakti hai, licence check kar sakti hai"],
+ fines:["Fees province par hai, licence office se confirm karen"],
+ start:"s1",nodes:{
+ s1:{say:"Licence banwana hai, tareeqa nahi pata.",do:["CNIC le kar licence office / traffic police centre jayen","Pehle learner licence banta hai, phir kuch hafton baad test","Fees bank/official tareeqay se den, raseed len"],sayThis:"Mera learner licence bana dein, ye CNIC hai.",choices:[
+   {label:"Test me fail ho gaya",next:"s2"},{label:"Agent paisay mang raha hai",next:"s3"},{label:"Licence gum gaya / expire ho gaya",next:"s4"}]},
+ s2:{say:"Driving test me fail ho gaye hain.",do:["Ghabrayen nahi, dobara test ki tareekh len","Khali jagah par practice karen, signal aur parking seekhen","Test wale din helmet/seat belt aur kagaz saath rakhen"],sayThis:"Dobara test ki tareekh de dein, me practice kar ke aunga.",choices:[
+   {label:"Test pass ho gaya",next:"end-ok"}]},
+ s3:{say:"Agent keh raha hai paisay do, bina test licence milega.",do:["Ye fraud hai, jaali licence par case ban sakta hai","Seedha office jayen, khud test den","Koi rishwat mange to naam note karen"],sayThis:"Me khud test dunga, jaali licence nahi chahiye.",choices:[
+   {label:"Asal licence ban gaya",next:"end-ok"}]},
+ s4:{say:"Licence gum gaya hai ya expire ho gaya hai.",do:["Gum ho to police report karen","Licence office se duplicate/renewal karwayen","Expire licence par chalana challan hai, pehle renew karen"],sayThis:"Mera licence gum/expire ho gaya hai, duplicate/renewal kar dein.",choices:[
+   {label:"Licence mil gaya",next:"end-ok"}]},
+ "end-ok":{end:true,say:"Licence mil gaya, mubarak. Helmet/seat belt hamesha, mobile chalate hue na use karen — jaan sab se qeemti hai.",do:["Licence ki photo mobile me rakhen","Expiry date note karen"]}
+ }},
+{id:"vehicle-transfer",icon:"🔑",title:"Gari / bike transfer ka masla",sub:"Naam transfer nahi ho raha, open letter",
+ rights:["Transfer apne naam karwana haq aur hifazat hai","Biometric aur raseed ka haq hai","Purana malik transfer rok nahi sakta agar paisay pure diye hon"],
+ policeRights:["Chori ki gari shak par rok sakti hai, kagaz check kar sakti hai"],
+ fines:["Transfer fees engine size/province par hai, Excise office se confirm karen"],
+ start:"s1",nodes:{
+ s1:{say:"Gari/bike khareedi hai, transfer nahi ho raha ya open transfer letter par hai.",do:["Registration book/card, sale deed, dono ke CNIC rakhen","Excise office ja kar transfer ki darkhwast den","Open letter par zyada arsa na rakhen, khatra hai"],sayThis:"Gari mere naam transfer kar dein, ye kagaz hain.",choices:[
+   {label:"Purana malik nahi aa raha",next:"s2"},{label:"Gari par challan / tax baki hai",next:"s3"},{label:"Gari chori ki nikli / record kharab hai",next:"s4"}]},
+ s2:{say:"Purana malik biometric/transfer ke liye nahi aa raha.",do:["Sale deed aur paisay ki raseed rakhen","Excise office likhi darkhwast den","Wakeel se notice bhijwayen, court se transfer ho sakta hai"],sayThis:"Paisay pure diye hain, ye sale deed hai. Transfer karwaya jaye.",choices:[
+   {label:"Transfer ho gaya / court gaya",next:"end-ok"}]},
+ s3:{say:"Gari par purane challan ya token tax baki hai.",do:["Excise se likha hisaab len, kitna baki hai","Sale ke waqt tay tha kon dega, wo yaad karen","Ada kar ke raseed len, phir transfer karen"],sayThis:"Baki raqam likh kar de dein, ada kar ke raseed de dein.",choices:[
+   {label:"Ada ho gaya, transfer ho gaya",next:"end-ok"}]},
+ s4:{say:"Record me gari chori ki hai ya engine/chassis number match nahi.",do:["Gari foran police ke hawale karen, chupana jurm hai","Bechne wale ke khilaf FIR karen, paisay ka saboot rakhen","Wakeel se mashwara karen"],sayThis:"Ye gari mujhe dhoke se bechi gayi hai, ye saboot hai. FIR darj karen.",choices:[
+   {label:"FIR ho gayi",next:"end-ok"}]},
+ "end-ok":{end:true,say:"Transfer ho gaya. Hamesha khareedte hi transfer karwayen aur pehle record check karen — open letter khatra hai.",do:["Nayi registration ki copy rakhen","Token tax waqt par bharen"]}
+ }},
+{id:"property-fraud",icon:"🏡",title:"Property / plot fraud",sub:"Plot becha gaya, qabza kisi aur ka",
+ rights:["Registry aur fard check karna haq hai","Fraud par FIR aur court stay ka haq hai","Qabza zabardasti lena jurm hai"],
+ policeRights:["Fraud ki FIR par tafteesh kar sakti hai, qabza ka faisla court karti hai"],
+ fines:null,start:"s1",nodes:{
+ s1:{say:"Plot/makan khareeda, pata chala kisi aur ko bhi becha gaya hai ya qabza nahi mil raha.",do:["Saaray kagaz sambhalen: registry, fard, raseedain, agreement","Patwari/registrar office se record ki copy len","Wakeel ko kagaz dikhayen, waqt zaya na karen"],sayThis:"Meri property ka record dikha dein, fard ki copy chahiye.",choices:[
+   {label:"Ek plot do logon ko becha gaya",next:"s2"},{label:"Qabza kisi aur ne kar liya hai",next:"s3"},{label:"Khareedne se pehle check karna hai",next:"s4"}]},
+ s2:{say:"Ek hi plot do logon ko bech diya gaya hai.",do:["Police me fraud ki FIR karen","Court se stay order len taake aage na bike","Registry ki tareekh aham hai, pehle wali mazboot hoti hai"],sayThis:"Mere saath fraud hua hai, ye kagaz hain. FIR darj karen.",choices:[
+   {label:"FIR aur stay ho gaya",next:"end-ok"}]},
+ s3:{say:"Property par kisi aur ne qabza kar liya hai.",do:["Khud larai na karen, 15 par call karen","Court me qabza wapas lene ki darkhwast wakeel se karwayen","Photo/video aur gawah rakhen"],sayThis:"Meri property par zabardasti qabza hai, ye kagaz hain. Madad karen.",choices:[
+   {label:"Court / police se karwai shuru",next:"end-ok"}]},
+ s4:{say:"Property khareedne se pehle check karna hai taake fraud na ho.",do:["Fard-e-malkiat aur registry record khud check karen","Bechne wale ka CNIC aur malkiat match karen","Paisay bank se den, agreement par gawah rakhen","Society ho to NOC aur dues lazmi check karen"],sayThis:"Pehle fard aur registry dikhayen, phir baat hogi.",choices:[
+   {label:"Record saaf nikla",next:"end-ok"}]},
+ "end-ok":{end:true,say:"Kagaz sambhal kar rakhen, copy ghar se bahar bhi rakhen. Property me jaldi aur lalach hi fraud ki jar hai.",do:["Kagaz ki photo mobile me rakhen","Har saal record check karen"]}
+ }},
+{id:"loan-shark",icon:"💸",title:"Soodi qarz / loan wala tang karta hai",sub:"Byaaj barhta ja raha hai, dhamki milti hai",
+ rights:["Dhamki aur zabardasti jurm hai, 15 par call ka haq hai","Khali cheque/kagaz par sign karwana ghalat hai","Court ke baghair koi samaan nahi le sakta"],
+ policeRights:["Dhamki/zabardasti par karwai kar sakti hai, qarz ka hisaab court dekhti hai"],
+ fines:null,start:"s1",nodes:{
+ s1:{say:"Qarz liya tha, byaaj barhta ja raha hai, loan wala dhamki de raha hai.",do:["Kitna liya, kitna diya — likha hisaab banayen","Raseedain, messages save karen","Aur qarz le kar purana na utaren, jaal gehra hoga"],sayThis:"Hisaab likh kar de dein, kitna liya tha kitna de diya.",choices:[
+   {label:"Dhamki / ghar aa kar tang karta hai",next:"s2"},{label:"Khali cheque / sign liye thay",next:"s3"},{label:"Online loan app tang kar rahi hai",next:"s4"}]},
+ s2:{say:"Loan wala ghar aa kar dhamki de raha hai.",do:["15 par call karen, video bana len agar mehfooz ho","Mohallay ke bare ko beech me dalen, likha tay karen","Samaan zabardasti le to FIR karen"],sayThis:"Dhamki band karen, baat hisaab se hogi. Police ko call kar raha hun.",choices:[
+   {label:"Dhamki band, hisaab tay ho gaya",next:"end-ok"}]},
+ s3:{say:"Us ne khali cheque ya khali kagaz par sign liye thay.",do:["Bank ko likha bataen ke cheque zabardasti liya gaya, stop payment karwayen","Police me report karen","Wakeel se mashwara karen, court me sach bataen"],sayThis:"Mera cheque zabardasti liya gaya hai, payment rok dein. Ye likhi darkhwast hai.",choices:[
+   {label:"Bank aur police ko bata diya",next:"end-ok"}]},
+ s4:{say:"Online loan app paisay de kar ab dhamki aur photo leak ki dhamki de rahi hai.",do:["App delete karen, contacts ki ijazat band karen","Screenshot save kar ke FIA/NCCIA aur PTA ko shikayat karen","Doston ko bata dein ye fraud app hai, sharm na karen"],sayThis:"Ye loan app blackmail kar rahi hai, saboot save hai. Shikayat darj karen.",choices:[
+   {label:"Shikayat kar di",next:"end-ok"}]},
+ "end-ok":{end:true,say:"Qarz se nikalna mushkil hai lekin mumkin hai. Soodi qarz aur loan app se hamesha bachen, kharcha aamdani ke andar rakhen.",do:["Hisaab likha rakhen","Bharose walay se madad len, sood wala nahi"]}
+ }},
+{id:"dowry-demand",icon:"💍",title:"Jahez ki demand / dabao",sub:"Shadi par jahez manga ja raha hai",
+ rights:["Jahez ki demand qanoon ke khilaf hai","Aurat helpline 1099 par muft rehnumai ka haq hai","Nikah nama par haq mehr aur shartain likhwana haq hai"],
+ policeRights:["Dhamki/maar par karwai kar sakti hai"],
+ fines:null,start:"s1",nodes:{
+ s1:{say:"Shadi par jahez ki demand ho rahi hai, larki walay pareshan hain.",do:["Saaf aur izzat se kahen: jahez nahi de sakte, rishta izzat ka hai","Nikah nama me haq mehr aur shartain saaf likhwayen","Bare buzurg ko beech me dalen"],sayThis:"Hum beti de rahe hain, yehi sab se bara tohfa hai. Jahez ki demand na karen.",choices:[
+   {label:"Demand barh gayi, dhamki hai",next:"s2"},{label:"Shadi ke baad tang kar rahe hain",next:"s3"}]},
+ s2:{say:"Demand barh gayi hai, rishta torne ki dhamki hai.",do:["Dar kar qarz le kar jahez na den, ye jaal hai","1099 par rehnumai len","Jo rishta paisay par khara ho, wo aage bhi tang karega — soch kar faisla karen"],sayThis:"Qarz le kar jahez nahi de sakte. Faisla izzat se karen.",choices:[
+   {label:"Baat izzat se tay ho gayi",next:"end-ok"}]},
+ s3:{say:"Shadi ke baad jahez ke liye tang kiya ja raha hai, maar bhi hoti hai.",do:["1099 aurat helpline par call karen","Chot ho to hospital MLC karwayen, photo rakhen","Wakeel se protection aur khula/nafaqa ki maloomat len"],sayThis:"Mujhe jahez ke liye tang kiya ja raha hai, madad chahiye.",choices:[
+   {label:"Madad mil gayi",next:"end-ok"}]},
+ "end-ok":{end:true,say:"Beti bojh nahi, rehmat hai. Jahez ki demand zulm hai, qanoon aur Islam dono is ke khilaf hain.",do:["1099 number save rakhen","Nikah nama ki copy rakhen"]}
+ }},
+{id:"child-labour",icon:"🧒",title:"Bacha mazdoori par hai",sub:"Chota bacha kaam kar raha hai, school nahi jata",
+ rights:["Bachay ka haq taleem hai, mazdoori nahi","1121 Child Helpline par report ka haq hai","Khatarnak kaam par bacha lagana jurm hai"],
+ policeRights:["Labour department aur police bacha chhura sakti hai"],
+ fines:null,start:"s1",nodes:{
+ s1:{say:"Chota bacha workshop, dukaan, bhatta ya ghar me kaam kar raha hai, school nahi jata.",do:["Bachay se pyar se poochhen, umar aur halat note karen","1121 Child Helpline par report karen","Jagah aur malik ka naam note karen, larai na karen"],sayThis:"Yahan chota bacha kaam kar raha hai, jagah ye hai. Madad karen.",choices:[
+   {label:"Apna bacha majboori me kaam par hai",next:"s2"},{label:"Malik maar raha hai / band rakha hai",next:"s3"}]},
+ s2:{say:"Apna bacha ghurbat ki wajah se kaam par bhejna par raha hai.",do:["Sarkari school muft hai, dakhla karwayen","BISP / Benazir Kafalat aur zakat ki maloomat len","Bacha aadha din parhe, ye bhi kaam se behtar hai — taleem hi ghurbat toregi"],sayThis:"Bachay ko school bhejna hai, madad ki maloomat de dein.",choices:[
+   {label:"Dakhla ho gaya",next:"end-ok"}]},
+ s3:{say:"Malik bachay ko maar raha hai ya band rakha hai.",do:["Foran 15 aur 1121 par call karen","Jagah saaf bataen, video ho to save karen","Bachay ko khud chhurane ki koshish me larai na karen, police bulayen"],sayThis:"Bachay ko mara ja raha hai, foran madad bhejen.",choices:[
+   {label:"Bacha chhoot gaya",next:"end-ok"}]},
+ "end-ok":{end:true,say:"Har bacha school ka haqdar hai. Aas paas bacha mazdoori par dekhen to 1121 par report karen.",do:["1121 number save rakhen","Bachay ko school bhejen"]}
+ }},
+{id:"elder-abuse",icon:"👴",title:"Buzurg ke saath zulm",sub:"Maa baap ko tang kiya ja raha hai",
+ rights:["Buzurg walidain ki khidmat aur hifazat qanoon aur deen dono ka hukam hai","1099 / 15 par report ka haq hai","Property zabardasti likhwana fraud hai"],
+ policeRights:["Maar/dhamki par karwai kar sakti hai"],
+ fines:null,start:"s1",nodes:{
+ s1:{say:"Buzurg maa/baap ko tang kiya ja raha hai, khana/dawai nahi milti ya property ke liye dabao hai.",do:["Buzurg se akelay me pyar se poochhen","Dawai aur khana pehle poora karen","Bharose walay rishtedar ko bataen"],sayThis:"Ammi/Abbu, aap theek hain? Jo takleef hai mujhe bataen.",choices:[
+   {label:"Maar / dhamki hoti hai",next:"s2"},{label:"Property zabardasti likhwa rahe hain",next:"s3"},{label:"Ghar se nikal diya hai",next:"s4"}]},
+ s2:{say:"Buzurg ko mara ya dhamkaya jata hai.",do:["15 par call karen, chot ho to hospital MLC karwayen","Photo aur gawah rakhen","Buzurg ko mehfooz jagah rakhen"],sayThis:"Buzurg par zulm ho raha hai, police madad chahiye.",choices:[
+   {label:"Madad mil gayi",next:"end-ok"}]},
+ s3:{say:"Property zabardasti naam karwane ka dabao hai.",do:["Buzurg ko wakeel se akelay mashwara karwayen","Registrar ke samne buzurg apni marzi saaf kahen","Dabao se likhi registry court se khatam ho sakti hai"],sayThis:"Property meri marzi ke baghair nahi hogi, wakeel se baat karungi/karunga.",choices:[
+   {label:"Wakeel se mashwara ho gaya",next:"end-ok"}]},
+ s4:{say:"Buzurg ko ghar se nikal diya hai.",do:["Foran mehfooz jagah, khana aur dawai ka bandobast karen","1099 / Edhi se shelter ki maloomat len","Court se nafaqa aur rehaish ki darkhwast ho sakti hai"],sayThis:"Buzurg ko ghar se nikala gaya hai, rehaish aur madad chahiye.",choices:[
+   {label:"Rehaish mil gayi",next:"end-ok"}]},
+ "end-ok":{end:true,say:"Maa baap ki khidmat jannat ka rasta hai. Buzurg par zulm dekhen to chup na rahen, 15/1099 par bataen.",do:["Buzurg ki dawai waqt par den","Roz haal poochhen"]}
+ }},
+{id:"road-accident-witness",icon:"🚑",title:"Road accident — aap gawah hain",sub:"Samne accident ho gaya hai",
+ rights:["Zakhmi ki madad karna qanoon aap ki hifazat karta hai, daren nahi","1122 bulana aur sach bayan dena haq hai","Madad karne par police tang nahi kar sakti"],
+ policeRights:["Waqia ki tafteesh aur bayan le sakti hai, sach bataen"],
+ fines:null,start:"s1",nodes:{
+ s1:{say:"Aap ke samne road accident ho gaya hai, zakhmi para hai.",do:["Gari side par roken, hazard light on karen","1122 Rescue aur 15 police ko call karen, jagah bataen","Zakhmi ko khoon rokne ke liye kapra dabayen, gardan na hilaen"],sayThis:"1122? Yahan accident hua hai, zakhmi hai. Jagah ye hai, jaldi ayen.",choices:[
+   {label:"Zakhmi ki halat kharab hai",next:"s2"},{label:"Gari wala bhaag gaya",next:"s3"},{label:"Bheed maar peet kar rahi hai",next:"s4"}]},
+ s2:{say:"Zakhmi ki halat kharab hai, khoon beh raha hai.",do:["Kapra zor se dabaye rakhen","Ambulance der kare to qareebi gari me hospital le jayen","Hospital me waqt aur jagah bataen, MLC karwayen"],sayThis:"Zakhmi ko hospital le ja rahe hain, MLC bana dein.",choices:[
+   {label:"Hospital pohch gaya",next:"end-ok"}]},
+ s3:{say:"Accident kar ke gari wala bhaag gaya hai.",do:["Number plate, rang, model yaad karen ya photo len","15 par foran bataen, simt bhi bataen","Zakhmi ko pehle dekhen, peechha kar ke apni jaan khatre me na dalen"],sayThis:"Gari wala bhaag gaya, number ye hai, is simt gaya hai.",choices:[
+   {label:"Police ko bata diya",next:"end-ok"}]},
+ s4:{say:"Bheed driver ko maar rahi hai.",do:["Logon ko roken: qanoon saza dega, maarna jurm hai","15 par call karen","Zakhmi ko bheed se alag mehfooz rakhen"],sayThis:"Ruko, maarna jurm hai. Police aa rahi hai, zakhmi ko dekho.",choices:[
+   {label:"Police aa gayi",next:"end-ok"}]},
+ "end-ok":{end:true,say:"Aap ne jaan bachane me madad ki, Allah ajar de. Sach bayan den, yehi insaf hai.",do:["1122 number save rakhen","Helmet/seat belt hamesha pehnen"]}
+ }},
+{id:"house-fire",icon:"🧯",title:"Ghar / dukaan me aag",sub:"Aag lag gayi hai",
+ rights:["1122 Rescue aur fire brigade muft madad hai","Jaan pehle, samaan baad me","Aag ke baad report aur muawza ki maloomat ka haq hai"],
+ policeRights:["Ilaqa band kar ke logon ko door rakh sakti hai"],
+ fines:null,start:"s1",nodes:{
+ s1:{say:"Ghar ya dukaan me aag lag gayi hai, dhuwan bhar raha hai.",do:["Sab ko foran bahar nikalen, bachay/buzurg pehle","Darwaza band kar ke niklen, aag slow hogi","1122 par call karen, jagah saaf bataen","Lift na len, seedhi use karen, dhuwan me jhuk kar chalen"],sayThis:"Aag lagi hai, sab bahar niklo! 1122 ko call karo.",choices:[
+   {label:"Koi andar phansa hai",next:"s2"},{label:"Aag choti hai, bujha sakte hain",next:"s3"},{label:"Bijli/gas se aag lagi hai",next:"s4"}]},
+ s2:{say:"Koi andar phansa hai.",do:["Khud aag me na ghusen, 1122 ko bataen kis kamre me hai","Khirkhi se awaz den, geela kapra munh par rakhen","Rescue walon ko ghar ka naqsha bataen"],sayThis:"Ek banda is kamre me phansa hai, foran nikalen.",choices:[
+   {label:"Rescue ne nikal liya",next:"end-ok"}]},
+ s3:{say:"Aag abhi choti hai.",do:["Fire extinguisher ho to aag ki jar par maren","Paani sirf lakri/kapray ki aag par, bijli par kabhi nahi","Na bujhe to foran bahar niklen, jaan pehle"],sayThis:"Aag choti hai, extinguisher lao. Na bujhe to sab bahar!",choices:[
+   {label:"Aag bujh gayi",next:"end-ok"}]},
+ s4:{say:"Aag bijli ke short circuit ya gas se lagi hai.",do:["Main switch / gas valve band karen agar mehfooz ho","Bijli ki aag par paani kabhi na dalen","1122 aur 118/1199 ko call karen"],sayThis:"Bijli/gas se aag hai, main band kar diya hai. Team bhejen.",choices:[
+   {label:"Team aa gayi",next:"end-ok"}]},
+ "end-ok":{end:true,say:"Allah ka shukar jaan bach gayi. Aag ke baad report karwayen, jali taaren theek karwaye baghair bijli na chalayen.",do:["Ghar me extinguisher rakhen","Sone se pehle choolha check karen"]}
+ }},
+{id:"flood",icon:"🌊",title:"Selaab / barsati paani",sub:"Paani ghar me aa raha hai",
+ rights:["1122 aur NDMA se madad aur maloomat ka haq hai","Mutasir khandan ko sarkari imdad mil sakti hai, DC office se maloom karen","Mehfooz jagah jana pehla haq hai"],
+ policeRights:["Ilaqa khali karwane aur rescue me madad kar sakti hai"],
+ fines:null,start:"s1",nodes:{
+ s1:{say:"Selaab ka paani aa raha hai ya barsat se ghar me paani bhar gaya hai.",do:["Bijli ka main switch band karen","Kagaz, dawai, mobile, khana upar wali jagah rakhen","Bachay/buzurg ko unchi mehfooz jagah le jayen"],sayThis:"Paani aa raha hai, sab unchi jagah chalo. Kagaz aur dawai le lo.",choices:[
+   {label:"Paani tez aa raha hai, phans gaye hain",next:"s2"},{label:"Ghar chorna par raha hai",next:"s3"},{label:"Paani utar gaya hai",next:"s4"}]},
+ s2:{say:"Paani tez hai, aap phans gaye hain.",do:["Chhat ya unchi jagah par jayen, paani me na utren","1122 par call karen, jagah aur bandon ki tadaad bataen","Rang wala kapra hila kar ishara karen"],sayThis:"Hum phans gaye hain, itne banday hain, jagah ye hai. Rescue bhejen.",choices:[
+   {label:"Rescue aa gayi",next:"end-ok"}]},
+ s3:{say:"Ghar chor kar camp/mehfooz jagah jana par raha hai.",do:["CNIC, kagaz, dawai, khana, paani saath len","Ghar taala laga kar jayen, parosiyon ko bataen","Camp me naam likhwayen, imdad ke liye zaroori hai"],sayThis:"Hum camp ja rahe hain, hamara naam likh lein.",choices:[
+   {label:"Camp pohch gaye",next:"end-ok"}]},
+ s4:{say:"Paani utar gaya hai, ghar wapas jana hai.",do:["Geeli taaron aur switch ko haath na lagayen, pehle check karwayen","Paani ubal kar piyen, ganda paani bemari lata hai","Nuqsan ki photo len, imdad/muawze ke liye kaam ayegi"],sayThis:"Nuqsan ki photo le li hai, DC office me darkhwast dunga.",choices:[
+   {label:"Ghar saaf ho gaya",next:"end-ok"}]},
+ "end-ok":{end:true,say:"Allah sab ko mehfooz rakhe. Barsat se pehle naalay saaf rakhen, kagaz plastic me band kar ke unchi jagah rakhen.",do:["1122 number save rakhen","Kagaz ki copy mobile me rakhen"]}
+ }},
+{id:"heatstroke",icon:"☀️",title:"Heat stroke — loo lag gayi",sub:"Garmi se banda behosh / ultiyan",
+ rights:["1122 aur sarkari hospital me muft emergency ilaaj ka haq hai","Kaam par paani aur saaya mazdoor ka haq hai"],
+ policeRights:null,fines:null,start:"s1",nodes:{
+ s1:{say:"Garmi me banda chakkar, ulti, tez bukhar ya behoshi me hai. Ye heat stroke ho sakta hai, jaan ka khatra hai.",do:["Foran saaye/thandi jagah le jayen","Kapray dheelay karen, geelay kapray se jism thanda karen, hawa den","1122 par call karen"],sayThis:"Banda garmi se behosh hai, 1122 bhejen. Hum thanda kar rahe hain.",choices:[
+   {label:"Hosh me hai, paani pi sakta hai",next:"s2"},{label:"Behosh hai / ulti kar raha hai",next:"s3"}]},
+ s2:{say:"Hosh me hai, paani pi sakta hai.",do:["Thora thora paani pilayen, ORS/namak cheeni wala paani behtar hai","Saaye me letayen, kaam band karwayen","Halat na sudhre to hospital le jayen"],sayThis:"Thora thora paani piyo, saaye me leto.",choices:[
+   {label:"Halat behtar ho gayi",next:"end-ok"}]},
+ s3:{say:"Behosh hai ya ulti kar raha hai.",do:["Munh me paani bilkul na dalen, saans ruk sakti hai","Karwat par litayen, geelay kapray se thanda karte rahen","Foran hospital le jayen / 1122 bulayen"],sayThis:"Behosh hai, paani nahi de rahe. Foran hospital le chalo.",choices:[
+   {label:"Hospital pohch gaya",next:"end-ok"}]},
+ "end-ok":{end:true,say:"Garmi me paani zyada piyen, dopahar ka kaam kam karen, sar dhaken. Mazdoor ko paani aur saaya dena insani farz hai.",do:["Paani ki botal saath rakhen","Bachay ko gari me akela kabhi na choren"]}
+ }},
+{id:"snake-bite",icon:"🐍",title:"Saanp ne kaat liya",sub:"Khet / ghar me saanp ka kaatna",
+ rights:["Sarkari hospital me anti-venom muft ilaaj ka haq hai","1122 ambulance ka haq hai"],
+ policeRights:null,fines:null,start:"s1",nodes:{
+ s1:{say:"Saanp ne kaat liya hai, dard aur soojan ho rahi hai.",do:["Ghabrayen nahi, kaati jagah ko hilayen nahi, dil se neeche rakhen","Angoothi/ghadi utar den, soojan barhegi","Foran 1122 bulayen / hospital le jayen","Saanp ka rang/shakal yaad karen, pakarne na jayen"],sayThis:"Saanp ne kaata hai, foran hospital le chalo. Jagah hilao mat.",choices:[
+   {label:"Log keh rahe hain kaat kar khoon nikalo",next:"s2"},{label:"Hospital door hai",next:"s3"}]},
+ s2:{say:"Log keh rahe hain kaat kar khoon chooso, rassi bandho, dam karwao.",do:["Ye sab ghalat hai, nuqsan barhta hai — bilkul na karen","Kaati jagah kaaten nahi, choosen nahi, sakht rassi na bandhen","Sirf hospital aur anti-venom hi ilaaj hai"],sayThis:"Kaata nahi jayega, seedha hospital jayenge. Yehi sahi ilaaj hai.",choices:[
+   {label:"Hospital ja rahe hain",next:"end-ok"}]},
+ s3:{say:"Hospital door hai, waqt lagay ga.",do:["1122 par call kar ke raste me milne ka kahen","Mareez ko leta kar rakhen, chalaye nahi","Waqt note karen kab kaata, doctor ko bataen"],sayThis:"Saanp ne is waqt kaata hai, hum hospital aa rahe hain. Anti-venom tayyar rakhen.",choices:[
+   {label:"Hospital pohch gaya",next:"end-ok"}]},
+ "end-ok":{end:true,say:"Waqt par hospital pohchna hi jaan bachata hai. Khet me boot pehnen, raat ko torch rakhen, ghaas me haath na dalen.",do:["1122 number save rakhen","Ghar ke aas paas ghaas saaf rakhen"]}
  }}
 
 ];

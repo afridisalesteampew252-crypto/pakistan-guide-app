@@ -1,7 +1,7 @@
 # Pakistan Guide — Aam Aadmi Rehnuma
 
 Offline-first PWA for common people: constitution rights, government institutions,
-emergency numbers, **35 daily-problem guides** and **21 step-by-step scenarios**
+emergency numbers, **35 daily-problem guides** and **41 step-by-step scenarios**
 (police check post, arrest, no licence, FIR refused, hospital, bijli, rishwat,
 drugs/addiction, online harassment, data leak, blackmail, public harassment,
 unlicensed pistol, murder weapon, **terror incident, fraud call, bank/wallet scam,
@@ -30,7 +30,7 @@ then it works fully offline. Browser menu → "Install app / Add to Home screen"
 ## Files
 - `index.html` — shell + SEO meta/OG/Twitter/JSON-LD, skip link, ARIA landmarks
 - `data.js` — 35 guides, 10 rights, 16 institutions, 10 emergency numbers
-- `scenarios.js` — 21 scenarios, step-by-step choices (say/do/rights/next step)
+- `scenarios.js` — 41 scenarios, step-by-step choices (say/do/rights/next step)
 - `app.js` — search, categories, 3-language toggle + Urdu-script title maps, rendering
 - `help.js` — pictogram mode (16 big-icon tiles, tap-to-call/guide + 🔊),
   voice read-aloud (speechSynthesis ur-PK/English, guide/scenario/letter),
@@ -140,3 +140,12 @@ bank/wallet dispute; copy-ready complaint text button. Block steps phone par.
 Help: 1166, Umang 0311-7786264, hospital psychiatry — note Pakistan me alag
 national gambling helpline nahi. Headings chhe zabanon me, body easy English
 + Roman Urdu one-liner. Offline cache v22. General information, not legal advice.
+
+
+## Daily-life scenarios expansion (27 Dec 2026)
+20 new scenarios (total 41): load shedding, water shortage, gas problem/leak,
+rent/landlord, job fraud, school admission, CNIC/NADRA, passport delay,
+driving licence, vehicle transfer, property fraud, loan shark/loan app,
+dowry demand, child labour, elder abuse, road accident witness, house fire,
+flood, heatstroke, snake bite. Easy Roman Urdu, rights + steps + say-this
+line, helplines 1122/15/1099/1121/118/1199. Cache v23.
