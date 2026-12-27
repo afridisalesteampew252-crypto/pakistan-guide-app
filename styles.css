@@ -303,3 +303,8 @@ body.detail-open-blogDetail #view-more>section:first-child{display:none}
   border:1.5px solid var(--line-strong);background:var(--surface);color:var(--ink);min-height:48px;width:100%;box-sizing:border-box}
 .commForm textarea{resize:vertical}
 @media(max-width:560px){.tabBtn{font-size:11px}.tabIcon{font-size:19px}}
+
+/* Community auth/admin */
+#commAuth,#commAdmin{margin:12px 0}
+#commAdmin h5{margin:14px 0 8px;font-size:15px}
+.commCard .commBtns .chip{min-height:44px}

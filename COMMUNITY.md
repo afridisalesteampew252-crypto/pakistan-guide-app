@@ -27,7 +27,24 @@ fighting; no CNIC/phone/address; no women/children photos without permission;
 no betting/fraud/loan apps, fake news or money requests; video links only
 own/permitted, never a real betting app (free promotion).
 
-## Phase 2 — Online community (next, needs Raheel's go-ahead)
+## Phase 2 — Online community (CODE-READY, waiting on setup)
+**Status (27 Dec 2026): database code is written and ready.**
+- `supabase/migrations/20261227000000_community.sql` — profiles/posts/
+  likes/reports, RLS on every table, moderation-first (posts start
+  `pending`), public feed = approved only, emails never public
+  (`public_profiles` view has no email), role self-escalation blocked,
+  video-host allow-list enforced in the database.
+- `supabase/SETUP.md` — exact step-by-step: create the separate free
+  project, run the SQL, auth settings, anon key into
+  `community-config.js`, make Raheel admin, verify checklist.
+- **Blocker (needs Raheel, ~15 min):** create the separate free
+  Supabase project `pakistan-guide` and follow `supabase/SETUP.md`
+  Steps 1–5 (only Raheel can create the project / hold its keys).
+  Until then the live app stays Phase 1 phone-only — nothing breaks.
+- After setup: frontend wiring (sign-up/login, online feed, admin
+  review queue) + privacy-policy/Play data-safety update before any
+  public announcement.
+
 Free route, project isolation respected:
 1. **Separate free Supabase project** for Pakistan Guide only
    (never Ansha/Afridi projects). Free tier is enough to start.
