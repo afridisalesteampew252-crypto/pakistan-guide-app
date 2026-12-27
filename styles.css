@@ -191,3 +191,5 @@ html[dir=rtl] h1,html[dir=rtl] .hero h2,html[dir=rtl] section>h3{letter-spacing:
 #blogDetail p{max-width:68ch;line-height:1.7}
 .blogHero{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:12px;margin-top:14px;background:var(--green-tint)}
 @media(max-width:560px){#blogDetail{padding:18px 15px}}
+
+.logo{width:48px;height:48px;border-radius:12px;flex:none}
