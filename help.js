@@ -4,7 +4,7 @@
 "use strict";
 const $=id=>document.getElementById(id);
 const escH=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-function L(){try{return typeof lang!=="undefined"?lang:"ur"}catch(e){return "ur"}}
+function L(){try{return typeof lang!=="undefined"&&HT[lang]?lang:"en"}catch(e){return "en"}}
 const HT={
 ur:{pictoT:"Parhna nahi aata? Tasveer dabayen",pictoX:"Bari tasveer dabayen. Call wala number seedha call karega, baaki guide khulegi. 🔊 dabayen to awaz me sunayega.",listen:"🔊 Sunen",stop:"⏹ Ruken",big:"Bari tasveer mode",normal:"Aam mode",
 compT:"Shikayat / Darkhwast likhen",compX:"Neeche apni maloomat likhen, darkhwast khud ban jayegi. Copy karen, WhatsApp par bhejen, ya print nikaal kar daftar le jayen. Aap ka data kahin nahi jata, sirf isi phone me rehta hai.",
@@ -20,7 +20,10 @@ en:{pictoT:"Can't read? Tap a picture",pictoX:"Tap a big picture. Call tiles dia
 compT:"Write a complaint / application",compX:"Fill your details below and the application is written for you. Copy it, send on WhatsApp, or print it for the office. Your data goes nowhere — it stays on this phone.",
 signT:"Can't hear? Sign help",signX:"Pakistan's sign language is Pakistan Sign Language (PSL). At police, court or hospital you can ask for a sign interpreter. If none is available, show the card below to the officer, or type on your phone and show it.",
 copy:"📋 Copy",copied:"Copied ✅",share:"📤 Share / WhatsApp",print:"🖨 Print",make:"✍ Make application",card:"🪪 Make card to show officer",
-voiceNote:"Voice is your phone's own. If no Urdu voice, the English voice reads Roman Urdu — still understandable."}};
+voiceNote:"Voice is your phone's own. If no Urdu voice, the English voice reads Roman Urdu — still understandable."},
+ps:{pictoT:"لوستل نه شئ؟ انځور کېکاږئ",pictoX:"لوی انځور کېکاږئ. د زنګ نښه مستقیم زنګ وهي، نور لارښود پرانیزي. 🔊 کېکاږئ نو غږ به یې ووايي.",listen:"🔊 واورئ",stop:"⏹ ودروئ",big:"لوی انځور موډ",normal:"عام موډ",compT:"شکایت / درخواست ولیکئ",compX:"لاندې خپل معلومات ولیکئ، درخواست پخپله جوړېږي. کاپي یې کړئ، په واټس اپ یې ولېږئ یا چاپ یې دفتر ته یوسئ. ستاسو ډېټا چېرته نه ځي، یوازې په همدې ټیلیفون کې پاتې کېږي.",signT:"اورېدل نه شئ؟ اشارو مرسته",signX:"د پاکستان اشارو ژبه PSL ده. پولیس، محکمه یا روغتون کې اشارو ژباړونکی غوښتلی شئ. که نه وي، لاندې کارت افسر ته وښایئ یا په ټیلیفون ولیکئ او وښایئ.",copy:"📋 کاپي کړئ",copied:"کاپي شو ✅",share:"📤 شریک / واټس اپ",print:"🖨 چاپ کړئ",make:"✍ درخواست جوړه کړئ",card:"🪪 افسر ته ښودلو کارت جوړ کړئ",voiceNote:"غږ د ټیلیفون خپل دی. اردو غږ نه وي نو انګلیسي غږ رومن اردو لولي."},
+sd:{pictoT:"پڙهڻ نٿو اچي؟ تصوير دٻايو",pictoX:"وڏي تصوير دٻايو. ڪال وارو نمبر سڌو ڪال ڪندو، باقي رهنما کلندو. 🔊 دٻايو ته آواز ۾ ٻڌائيندو.",listen:"🔊 ٻڌو",stop:"⏹ روڪيو",big:"وڏي تصوير موڊ",normal:"عام موڊ",compT:"شڪايت / درخواست لکو",compX:"هيٺ پنهنجي معلومات لکو، درخواست پاڻ ٺهي ويندي. ڪاپي ڪريو، واٽس ايپ تي موڪليو يا پرنٽ ڪڍي آفيس کڻي وڃو. توهان جي ڊيٽا ڪٿي نٿي وڃي، رڳو هن فون ۾ رهي ٿي.",signT:"ٻڌڻ نٿو اچي؟ اشارو مدد",signX:"پاڪستان جي اشارن واري ٻولي PSL آهي. پوليس، ڪورٽ يا اسپتال ۾ اشارو سمجهڻ وارو گهري سگهو ٿا. نه ملي ته هيٺ وارو ڪارڊ آفيسر کي ڏيکاريو يا موبائل تي لکي ڏيکاريو.",copy:"📋 ڪاپي ڪريو",copied:"ڪاپي ٿي ويو ✅",share:"📤 شيئر / واٽس ايپ",print:"🖨 پرنٽ ڪريو",make:"✍ درخواست ٺاهيو",card:"🪪 آفيسر کي ڏيکارڻ وارو ڪارڊ ٺاهيو",voiceNote:"آواز فون جو پنهنجو آهي. اردو آواز نه هجي ته انگريزي آواز رومن اردو پڙهندو."},
+pa:{pictoT:"پڑھنا نئیں آؤندا؟ تصویر دباؤ",pictoX:"وڈی تصویر دباؤ۔ کال والا نمبر سدھا کال کرے گا، باقی رہنما کھلے گا۔ 🔊 دباؤ تے آواز وچ سنائے گا۔",listen:"🔊 سنو",stop:"⏹ روکو",big:"وڈی تصویر موڈ",normal:"عام موڈ",compT:"شکایت / درخواست لکھو",compX:"ہیٹھاں اپنی معلومات لکھو، درخواست آپ بن جائے گی۔ کاپی کرو، واٹس ایپ تے بھیجو یا پرنٹ کڈھ کے دفتر لے جاؤ۔ تہاڈا ڈیٹا کتے نئیں جاندا، صرف ایسے فون وچ رہندا اے۔",signT:"سن نئیں سکدے؟ اشارہ مدد",signX:"پاکستان دی اشاریاں والی زبان PSL اے۔ پولیس، کورٹ یا ہسپتال وچ اشارہ سمجھن والا منگ سکدے او۔ نہ ملے تے ہیٹھاں والا کارڈ افسر نوں وکھاؤ یا موبائل تے لکھ کے وکھاؤ۔",copy:"📋 کاپی کرو",copied:"کاپی ہو گیا ✅",share:"📤 شیئر / واٹس ایپ",print:"🖨 پرنٹ کرو",make:"✍ درخواست بناؤ",card:"🪪 افسر نوں وکھان والا کارڈ بناؤ",voiceNote:"آواز فون دی اپنی اے۔ اردو آواز نہ ہووے تے انگریزی آواز رومن اردو پڑھے گی۔"}};
 
 /* ---------- Voice read-aloud ---------- */
 let speaking=false;
@@ -70,8 +73,8 @@ function renderPicto(){
  const tb=$("pictoToggle");tb.textContent=pictoBig?t.normal:t.big;tb.setAttribute("aria-pressed",pictoBig);
  document.body.classList.toggle("picto-big",pictoBig);
  $("pictos").innerHTML=PICTOS.map((p,i)=>`<div class="picto">
-   <button class="pictoMain" data-i="${i}" aria-label="${escH(p[L()]||p.ur)}"><span class="pictoIcon" aria-hidden="true">${p.icon}</span><b>${escH(p[L()]||p.ur)}</b></button>
-   <button class="pictoSay" data-i="${i}" aria-label="Sunen: ${escH(p[L()]||p.ur)}">🔊</button></div>`).join("");
+   <button class="pictoMain" data-i="${i}" aria-label="${escH(p[L()]||p.en)}"><span class="pictoIcon" aria-hidden="true">${p.icon}</span><b>${escH(p[L()]||p.en)}</b></button>
+   <button class="pictoSay" data-i="${i}" aria-label="Sunen: ${escH(p[L()]||p.en)}">🔊</button></div>`).join("");
  document.querySelectorAll(".pictoMain").forEach(b=>b.onclick=()=>pictoGo(PICTOS[+b.dataset.i]));
  document.querySelectorAll(".pictoSay").forEach(b=>b.onclick=()=>speakText(PICTOS[+b.dataset.i].say));
 }
@@ -123,9 +126,9 @@ function renderComplaint(){
  const t=HT[L()];if(!$("compTitle"))return;
  $("compTitle").textContent=t.compT;$("compText").textContent=t.compX;
  const saved=fieldVals();
- $("tplBtns").innerHTML=TEMPLATES.map(x=>`<button class="chip ${x.id===tplId?"active":""}" data-tpl="${x.id}" aria-pressed="${x.id===tplId}">${x.icon} ${escH(x[L()]||x.ur)}</button>`).join("");
+ $("tplBtns").innerHTML=TEMPLATES.map(x=>`<button class="chip ${x.id===tplId?"active":""}" data-tpl="${x.id}" aria-pressed="${x.id===tplId}">${x.icon} ${escH(x[L()]||x.en)}</button>`).join("");
  document.querySelectorAll("#tplBtns .chip").forEach(b=>b.onclick=()=>{tplId=b.dataset.tpl;renderComplaint()});
- $("tplFields").innerHTML=FIELDS.map(x=>`<label class="fld"><span>${escH(x[L()]||x.ur)}</span>${
+ $("tplFields").innerHTML=FIELDS.map(x=>`<label class="fld"><span>${escH(x[L()]||x.en)}</span>${
    x.area?`<textarea id="f_${x.k}" rows="4" placeholder="${escH(x.ph)}">${escH(saved[x.k]||"")}</textarea>`
          :`<input id="f_${x.k}" type="text" autocomplete="off" placeholder="${escH(x.ph)}" value="${escH(saved[x.k]||"")}">`}</label>`).join("");
  $("makeBtn").textContent=t.make;$("copyBtn").textContent=t.copy;

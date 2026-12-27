@@ -83,10 +83,13 @@ const BLOG=[
 const BLOG_T={
  ur:{title:"Blog / Articles",sub:"Easy words me parhen: haqooq, safety, overseas aur Mera Pakistan. Offline bhi khulta hai.",read:"Parhen",back:"← Wapas",mins:"minute",tip:"Yaad rakhen"},
  us:{title:"بلاگ / مضامین",sub:"آسان الفاظ میں پڑھیں: حقوق، حفاظت، بیرون ملک پاکستانی اور میرا پاکستان۔ آف لائن بھی کھلتا ہے۔",read:"پڑھیں",back:"واپس →",mins:"منٹ",tip:"یاد رکھیں"},
- en:{title:"Blog / Articles",sub:"Easy reading: rights, safety, overseas Pakistanis and My Pakistan. Works offline.",read:"Read",back:"← Back",mins:"min read",tip:"Remember"}};
-function blogTitle(a){return lang==="en"?a.en:lang==="us"?a.us:a.ur}
+ en:{title:"Blog / Articles",sub:"Easy reading: rights, safety, overseas Pakistanis and My Pakistan. Works offline.",read:"Read",back:"← Back",mins:"min read",tip:"Remember"},
+ps:{title:"بلاګ / مقالې",sub:"په اسانه ټکو کې ولولئ: حقونه، خوندیتوب، بهر مېشتي او زما پاکستان. آفلاین هم پرانیستل کېږي.",read:"ولولئ",back:"شاته →",mins:"دقیقې",tip:"یاد وساتئ"},
+sd:{title:"بلاگ / مضمون",sub:"آسان لفظن ۾ پڙهو: حق، حفاظت، اوورسيز ۽ منهنجو پاڪستان. آف لائن به کلي ٿو.",read:"پڙهو",back:"واپس →",mins:"منٽ",tip:"ياد رکو"},
+pa:{title:"بلاگ / مضمون",sub:"آسان لفظاں وچ پڑھو: حق، حفاظت، اوورسیز تے میرا پاکستان۔ آف لائن وی کھلدا اے۔",read:"پڑھو",back:"واپس →",mins:"منٹ",tip:"یاد رکھو"}};
+function blogTitle(a){return lang==="ur"?a.ur:lang==="us"?a.us:a.en}
 function renderBlog(){
- const t=BLOG_T[lang]||BLOG_T.ur,el=document.getElementById("blog");if(!el)return;
+ const t=BLOG_T[lang]||BLOG_T.en,el=document.getElementById("blog");if(!el)return;
  document.getElementById("blogTitle").textContent=t.title;
  document.getElementById("blogSub").textContent=t.sub;
  el.innerHTML=BLOG.map(a=>`<button class="card blogCard" data-blog="${a.id}">
@@ -95,7 +98,7 @@ function renderBlog(){
  el.querySelectorAll("[data-blog]").forEach(b=>b.onclick=()=>showBlog(b.dataset.blog));
 }
 function showBlog(id){
- const a=BLOG.find(x=>x.id===id),t=BLOG_T[lang]||BLOG_T.ur;if(!a)return;
+ const a=BLOG.find(x=>x.id===id),t=BLOG_T[lang]||BLOG_T.en;if(!a)return;
  const el=document.getElementById("blogDetail");el.hidden=false;
  el.innerHTML=`<button class="back" id="blogBack">${t.back}</button> <button class="chip speakBtn" type="button" onclick="speakText(document.getElementById('blogDetail').innerText)">🔊 Sunen</button>
  <img class="blogHero" src="${a.img}" alt="${esc(a.alt)}" width="800" height="450" decoding="async">

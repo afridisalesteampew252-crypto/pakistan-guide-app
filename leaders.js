@@ -3,7 +3,10 @@
 const LEAD_T={
 ur:{title:"Pakistan Dikhane Walay 🌍",sub:"Duniya bhar ke musafir jo Pakistan aye aur asal Pakistan dikhaya — mehmaan nawazi, pahar, khana aur log, jo international media aksar nahi dikhata.",board:"Leaderboard — kis ne kya dikhaya",real:"Asal chehra",tip:"Aap bhi dikhayen"},
 us:{title:"پاکستان دکھانے والے 🌍",sub:"دنیا بھر کے مسافر جو پاکستان آئے اور اصل پاکستان دکھایا — مہمان نوازی، پہاڑ، کھانا اور لوگ۔",board:"لیڈر بورڈ — کس نے کیا دکھایا",real:"اصل چہرہ",tip:"آپ بھی دکھائیں"},
-en:{title:"Showing the Real Pakistan 🌍",sub:"Travellers from around the world who came to Pakistan and showed its real face — hospitality, mountains, food and people that international media often misses.",board:"Leaderboard — who showed what",real:"The real face",tip:"You show it too"}};
+en:{title:"Showing the Real Pakistan 🌍",sub:"Travellers from around the world who came to Pakistan and showed its real face — hospitality, mountains, food and people that international media often misses.",board:"Leaderboard — who showed what",real:"The real face",tip:"You show it too"},
+ps:{title:"رښتینی پاکستان ښودونکي 🌍",sub:"د نړۍ ګرځندویان چې پاکستان ته راغلل او رښتینی مخ یې وښود — مېلمه پالنه، غرونه، خواړه او خلک.",board:"لیډر بورډ — چا څه وښودل",real:"رښتینی مخ",tip:"تاسو یې هم وښایئ"},
+sd:{title:"اصل پاڪستان ڏيکارڻ وارا 🌍",sub:"دنيا جا مسافر جيڪي پاڪستان آيا ۽ اصل چهرو ڏيکاريو — مهمان نوازي، جبل، کاڌو ۽ ماڻهو.",board:"ليڊر بورڊ — ڪنهن ڇا ڏيکاريو",real:"اصل چهرو",tip:"توهان به ڏيکاريو"},
+pa:{title:"اصل پاکستان وکھان والے 🌍",sub:"دنیا دے مسافر جیہڑے پاکستان آئے تے اصل چہرہ وکھایا — مہمان نوازی، پہاڑ، کھانا تے لوک۔",board:"لیڈر بورڈ — کس نے کی وکھایا",real:"اصل چہرہ",tip:"تسی وی وکھاؤ"}};
 const LEADERS=[
 ["🥇 Eva Zu Beck","Poland se musafir. Pakistan ke paharon aur logon par mashhoor videos banayen, baar baar Pakistan ayen. Mehmaan nawazi duniya ko dikhayi.","https://www.youtube.com/@EvaZuBeck"],
 ["🥈 Drew Binsky","America se musafir, har mulk ghoomne walay. Pakistan aakar khana, bazaar aur logon ki mohabbat dikhayi.","https://www.youtube.com/@DrewBinsky"],
@@ -19,7 +22,7 @@ const LEAD_REAL=[
 ["😊 Log","Bazaar wala, driver, dukandaar — muskurahat aur madad. Media khabar dikhata hai, musafir insan dikhata hai."]];
 const LEAD_TIP=[["📱 Apna Pakistan dikhayen","Apne shehar, gaon, khane aur logon ki achi video/tasveer share karen. Ek achi kahani hazaar buri khabron ka jawab hai. Kisi ki private tasveer bina ijazat na lagayen."]];
 function renderLeaders(){
- const t=LEAD_T[typeof lang!=="undefined"?lang:"ur"]||LEAD_T.ur;
+ const t=LEAD_T[typeof lang!=="undefined"?lang:"en"]||LEAD_T.en;
  let sec=document.getElementById("leadSection");
  if(!sec){
   sec=document.createElement("section");sec.id="leadSection";sec.setAttribute("aria-labelledby","leadTitle");
@@ -37,4 +40,4 @@ function renderLeaders(){
 window.renderLeaders=renderLeaders;
 document.addEventListener("DOMContentLoaded",renderLeaders);
 if(document.readyState!=="loading")renderLeaders();
-document.addEventListener("click",e=>{if(e.target&&e.target.id==="langBtn")setTimeout(renderLeaders,0)});
+document.addEventListener("change",e=>{if(e.target&&e.target.id==="langSelect")setTimeout(renderLeaders,0)});

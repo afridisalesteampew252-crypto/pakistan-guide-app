@@ -2,7 +2,10 @@
 const ACH_T={
 ur:{title:"Pakistan ki Kamyabiyan 🏆",sub:"1947 se aaj tak — mushkilon ke bawajood Pakistan ne duniya me apna naam banaya. Ye hamari pehchan aur fakhar hai.",tl:"Timeline — saal dar saal",today:"Aaj ka Pakistan",tip:"Hamara paigham"},
 us:{title:"پاکستان کی کامیابیاں 🏆",sub:"1947 سے آج تک — مشکلوں کے باوجود پاکستان نے دنیا میں اپنا نام بنایا۔",tl:"ٹائم لائن — سال بہ سال",today:"آج کا پاکستان",tip:"ہمارا پیغام"},
-en:{title:"Pakistan Achievements 🏆",sub:"From 1947 to today — despite hardships, Pakistan made its name in the world.",tl:"Timeline — year by year",today:"Pakistan today",tip:"Our message"}};
+en:{title:"Pakistan Achievements 🏆",sub:"From 1947 to today — despite hardships, Pakistan made its name in the world.",tl:"Timeline — year by year",today:"Pakistan today",tip:"Our message"},
+ps:{title:"د پاکستان بریاوې 🏆",sub:"له 1947 څخه تر نن پورې — له سختو سره سره پاکستان په نړۍ کې نوم وګاټه.",tl:"مهال وېش — کال په کال",today:"نننی پاکستان",tip:"زموږ پیغام"},
+sd:{title:"پاڪستان جون ڪاميابيون 🏆",sub:"1947 کان اڄ تائين — مشڪلاتن باوجود پاڪستان دنيا ۾ نالو ڪمايو.",tl:"ٽائيم لائين — سال سال",today:"اڄ جو پاڪستان",tip:"اسان جو پيغام"},
+pa:{title:"پاکستان دیاں کامیابیاں 🏆",sub:"1947 توں اج تیکر — اوکھیاں دے باوجود پاکستان نے دنیا وچ ناں بنایا۔",tl:"ٹائم لائن — سال سال",today:"اج دا پاکستان",tip:"ساڈا پیغام"}};
 const ACH_TL=[
 ["1947 🇵🇰","Azadi","14 August 1947 ko Pakistan azad hua. Quaid-e-Azam Muhammad Ali Jinnah ki qayadat me lakhon logon ki qurbani se ye mulk bana."],
 ["1948–1951","Nayi riyasat","Khali khazana, lakhon muhajir, koi daftar nahi — phir bhi Pakistan khara hua. State Bank bana, naya sikka chala."],
@@ -25,7 +28,7 @@ const ACH_TODAY=[
 ["🤝 Mehmaan Nawazi","Mushkil waqt me Pakistani ek doosre ke saath khare hote hain — zalzala ho ya sailab, aam aadmi sab se pehle madad ko nikalta hai."]];
 const ACH_TIP=[["💚 Fakhar karen, mehnat karen","Kamyabi sirf tareekh nahi, aaj ki mehnat hai. Parhai, hunar aur imandari se har Pakistani mulk ko agay le ja sakta hai."]];
 function renderAchievements(){
- const t=ACH_T[typeof lang!=="undefined"?lang:"ur"]||ACH_T.ur;
+ const t=ACH_T[typeof lang!=="undefined"?lang:"en"]||ACH_T.en;
  let sec=document.getElementById("achSection");
  if(!sec){
   sec=document.createElement("section");
@@ -46,4 +49,4 @@ function renderAchievements(){
 window.renderAchievements=renderAchievements;
 document.addEventListener("DOMContentLoaded",renderAchievements);
 if(document.readyState!=="loading")renderAchievements();
-document.addEventListener("click",e=>{if(e.target&&e.target.id==="langBtn")setTimeout(renderAchievements,0)});
+document.addEventListener("change",e=>{if(e.target&&e.target.id==="langSelect")setTimeout(renderAchievements,0)});

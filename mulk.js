@@ -13,7 +13,10 @@ const UPDATES=[
 const MULK_T={
 ur:{title:"Mulk Me Kya Chal Raha Hai 🇵🇰",sub:"Emergency, mausam aur sarkari updates — sirf official source se confirm khabar. Fake news nahi.",empty:"Abhi koi nayi update nahi. Emergency ho to neeche official sources dekhen aur 15 / 1122 par call karen.",sources:"Official sources — khud check karen",emg:"Emergency me kya karen",updated:"Aakhri update"},
 us:{title:"ملک میں کیا چل رہا ہے 🇵🇰",sub:"ایمرجنسی، موسم اور سرکاری اپڈیٹس — صرف آفیشل سورس سے تصدیق شدہ خبر۔",empty:"ابھی کوئی نئی اپڈیٹ نہیں۔ ایمرجنسی ہو تو نیچے آفیشل سورسز دیکھیں اور 15 / 1122 پر کال کریں۔",sources:"آفیشل سورسز — خود چیک کریں",emg:"ایمرجنسی میں کیا کریں",updated:"آخری اپڈیٹ"},
-en:{title:"What's Happening in Pakistan 🇵🇰",sub:"Emergency, weather and official updates — only news confirmed from official sources. No fake news.",empty:"No new update right now. In an emergency, check the official sources below and call 15 / 1122.",sources:"Official sources — check yourself",emg:"What to do in an emergency",updated:"Last updated"}};
+en:{title:"What's Happening in Pakistan 🇵🇰",sub:"Emergency, weather and official updates — only news confirmed from official sources. No fake news.",empty:"No new update right now. In an emergency, check the official sources below and call 15 / 1122.",sources:"Official sources — check yourself",emg:"What to do in an emergency",updated:"Last updated"},
+ps:{title:"په هېواد کې څه روان دي 🇵🇰",sub:"بېړني، هوا او دولتي تازه معلومات — یوازې له رسمي سرچینې تایید شوي خبرونه. جعلي خبر نه.",empty:"اوس کوم تازه خبر نشته. بېړني حالت کې لاندې رسمي سرچینې وګورئ او 15 / 1122 ته زنګ ووهئ.",sources:"رسمي سرچینې — پخپله وګورئ",emg:"په بېړني حالت کې څه وکړئ",updated:"وروستی تازه کول"},
+sd:{title:"ملڪ ۾ ڇا هلي رهيو آهي 🇵🇰",sub:"ايمرجنسي، موسم ۽ سرڪاري اپڊيٽ — رڳو آفيشل ذريعي تان تصديق ٿيل خبر. ڪوڙي خبر نه.",empty:"هاڻي ڪا نئين اپڊيٽ ناهي. ايمرجنسي ۾ هيٺ آفيشل ذريعا ڏسو ۽ 15 / 1122 تي ڪال ڪريو.",sources:"آفيشل ذريعا — پاڻ چيڪ ڪريو",emg:"ايمرجنسي ۾ ڇا ڪريو",updated:"آخري اپڊيٽ"},
+pa:{title:"ملک وچ کی چل رہیا اے 🇵🇰",sub:"ایمرجنسی، موسم تے سرکاری اپڈیٹ — صرف آفیشل ذریعے توں تصدیق شدہ خبر۔ جھوٹی خبر نئیں۔",empty:"ہن کوئی نویں اپڈیٹ نئیں۔ ایمرجنسی وچ ہیٹھاں آفیشل ذریعے ویکھو تے 15 / 1122 تے کال کرو۔",sources:"آفیشل ذریعے — آپ چیک کرو",emg:"ایمرجنسی وچ کی کرو",updated:"آخری اپڈیٹ"}};
 const MULK_SOURCES=[
 ["🌦️ Mausam (PMD)","Pakistan Meteorological Department — barish, garmi, zalzala ki maloomat.","https://www.pmd.gov.pk"],
 ["🆘 Aafat (NDMA)","National Disaster Management Authority — sailab, zalzala, emergency hidayat.","https://ndma.gov.pk"],
@@ -26,7 +29,7 @@ const MULK_EMG=[
 ["📢 Afwah par yaqeen na karen","WhatsApp forward khabar nahi hoti. Official source par check karen, phir agay bhejen."],
 ["🤝 Padosi ki madad","Emergency me pehli madad padosi karta hai. Buzurgon aur bachon ka khayal rakhen."]];
 function renderMulk(){
- const t=MULK_T[typeof lang!=="undefined"?lang:"ur"]||MULK_T.ur;
+ const t=MULK_T[typeof lang!=="undefined"?lang:"en"]||MULK_T.en;
  let sec=document.getElementById("mulkSection");
  if(!sec){
   sec=document.createElement("section");sec.id="mulkSection";sec.setAttribute("aria-labelledby","mulkTitle");
@@ -49,4 +52,4 @@ function renderMulk(){
 window.renderMulk=renderMulk;
 document.addEventListener("DOMContentLoaded",renderMulk);
 if(document.readyState!=="loading")renderMulk();
-document.addEventListener("click",e=>{if(e.target&&e.target.id==="langBtn")setTimeout(renderMulk,0)});
+document.addEventListener("change",e=>{if(e.target&&e.target.id==="langSelect")setTimeout(renderMulk,0)});

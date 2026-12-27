@@ -10,10 +10,16 @@ const LABELS={
  us:{home:"ہوم",scenario:"صورتحال",guide:"رہنما",shikayat:"شکایت",mera:"میرا پاکستان",more:"مزید",back:"واپس →",quick:"کہاں جانا ہے؟ چنیں",
   tiles:[["scenario","🚔","ابھی مسئلہ ہے","چیک پوسٹ، گرفتاری، بلیک میل — قدم بہ قدم"],["guide","📖","رہنما پڑھیں","ایف آئی آر، شناختی کارڈ، پاسپورٹ، بجلی"],["shikayat","✍️","شکایت لکھیں","درخواست خود بن جائے گی"],["mera","🇵🇰","میرا پاکستان","سیاحت، مشہور لوگ، اوورسیز"],["more","⭐","مزید چیزیں","بلاگ، حقوق، سرکاری ادارے"]]},
  en:{home:"Home",scenario:"Scenario",guide:"Guides",shikayat:"Complaint",mera:"My Pakistan",more:"More",back:"← Back",quick:"Where do you want to go?",
-  tiles:[["scenario","🚔","Problem right now","Check post, arrest, blackmail — step by step"],["guide","📖","Read a guide","FIR, CNIC, passport, electricity — 35 guides"],["shikayat","✍️","Write complaint","Application written for you"],["mera","🇵🇰","My Pakistan","Tourism, famous people, overseas"],["more","⭐","More","Blog, rights, institutions"]]}
+  tiles:[["scenario","🚔","Problem right now","Check post, arrest, blackmail — step by step"],["guide","📖","Read a guide","FIR, CNIC, passport, electricity — 35 guides"],["shikayat","✍️","Write complaint","Application written for you"],["mera","🇵🇰","My Pakistan","Tourism, famous people, overseas"],["more","⭐","More","Blog, rights, institutions"]]},
+ ps:{home:"کور",scenario:"حالت",guide:"لارښود",shikayat:"شکایت",mera:"زما پاکستان",more:"نور",back:"شاته →",quick:"چېرته ځئ؟ وټاکئ",
+  tiles:[["scenario","🚔","اوس ستونزه لرئ","چیک پوسټ، نیول، بلیک میل — ګام په ګام"],["guide","📖","لارښود ولولئ","FIR, CNIC, پاسپورټ، برېښنا"],["shikayat","✍️","شکایت ولیکئ","درخواست پخپله جوړېږي"],["mera","🇵🇰","زما پاکستان","ګرځندوی، مشهور خلک، بهر مېشتي"],["more","⭐","نور شیان","بلاګ، حقونه، دولتي ادارې"]]},
+ sd:{home:"گهر",scenario:"صورتحال",guide:"رهنما",shikayat:"شڪايت",mera:"منهنجو پاڪستان",more:"وڌيڪ",back:"واپس →",quick:"ڪٿي وڃڻو آهي؟ چونڊيو",
+  tiles:[["scenario","🚔","هاڻي مسئلو آهي","چيڪ پوسٽ، گرفتاري، بليڪ ميل — قدم قدم"],["guide","📖","رهنما پڙهو","FIR, CNIC, پاسپورٽ، بجلي"],["shikayat","✍️","شڪايت لکو","درخواست پاڻ ٺهي ويندي"],["mera","🇵🇰","منهنجو پاڪستان","سياحت، مشهور ماڻهو، اوورسيز"],["more","⭐","وڌيڪ شيون","بلاگ، حق، سرڪاري ادارا"]]},
+ pa:{home:"گھر",scenario:"صورتحال",guide:"رہنما",shikayat:"شکایت",mera:"میرا پاکستان",more:"ہور",back:"واپس →",quick:"کتھے جانا اے؟ چنو",
+  tiles:[["scenario","🚔","ہن مسئلہ اے","چیک پوسٹ، گرفتاری، بلیک میل — قدم قدم"],["guide","📖","رہنما پڑھو","FIR, CNIC, پاسپورٹ، بجلی"],["shikayat","✍️","شکایت لکھو","درخواست آپ بن جائے گی"],["mera","🇵🇰","میرا پاکستان","سیاحت، مشہور لوک، اوورسیز"],["more","⭐","ہور چیزاں","بلاگ، حق، سرکاری ادارے"]]}
 };
 const ICONS={home:"🏠",scenario:"🚔",guide:"📖",shikayat:"✍️",mera:"🇵🇰",more:"⭐"};
-function L(){try{return typeof lang!=="undefined"&&LABELS[lang]?lang:"ur"}catch(e){return "ur"}}
+function L(){try{return typeof lang!=="undefined"&&LABELS[lang]?lang:"en"}catch(e){return "en"}}
 let current="home";
 
 function sectionOf(id){const el=$(id);return el?el.closest("section"):null}
@@ -86,7 +92,7 @@ function build(){
  if(typeof window.show==="function"){const o=window.show;window.show=id=>{goView("guide",{replace:current==="guide"});o(id)}}
  if(typeof window.startScenario==="function"){const o=window.startScenario;window.startScenario=id=>{goView("scenario",{replace:current==="scenario"});o(id)}}
  // Zaban badle to nav labels bhi
- const lb=$("langBtn");if(lb)lb.addEventListener("click",()=>setTimeout(renderNav,0));
+ const lb=$("langSelect");if(lb)lb.addEventListener("change",()=>setTimeout(renderNav,0));
  // Hash se shuru karen (link share / refresh)
  const h=(location.hash||"").replace("#","");
  if(VIEWS.includes(h)&&h!=="home")goView(h,{replace:true});

@@ -3,7 +3,10 @@
 const FAMOUS_T={
 ur:{title:"Mashhoor Pakistan ⭐",sub:"Hamare hero, hamari pehchan aur hamare soobay — bachon ko bhi sunayen.",people:"Mashhoor log",things:"Mashhoor cheezen",prov:"Soobay aur ilaqay"},
 us:{title:"مشہور پاکستان ⭐",sub:"ہمارے ہیرو، ہماری پہچان اور ہمارے صوبے — بچوں کو بھی سنائیں۔",people:"مشہور لوگ",things:"مشہور چیزیں",prov:"صوبے اور علاقے"},
-en:{title:"Famous Pakistan ⭐",sub:"Our heroes, our identity and our provinces — tell the children too.",people:"Famous people",things:"Famous things",prov:"Provinces and regions"}};
+en:{title:"Famous Pakistan ⭐",sub:"Our heroes, our identity and our provinces — tell the children too.",people:"Famous people",things:"Famous things",prov:"Provinces and regions"},
+ps:{title:"مشهور پاکستان ⭐",sub:"زموږ اتلان، زموږ پېژندنه او زموږ ولایتونه — ماشومانو ته یې هم ووایئ.",people:"مشهور خلک",things:"مشهور شیان",prov:"ولایتونه او سیمې"},
+sd:{title:"مشهور پاڪستان ⭐",sub:"اسان جا هيرو، اسان جي سڃاڻپ ۽ اسان جا صوبا — ٻارن کي به ٻڌايو.",people:"مشهور ماڻهو",things:"مشهور شيون",prov:"صوبا ۽ علائقا"},
+pa:{title:"مشہور پاکستان ⭐",sub:"ساڈے ہیرو، ساڈی پہچان تے ساڈے صوبے — بچیاں نوں وی سناؤ۔",people:"مشہور لوک",things:"مشہور چیزاں",prov:"صوبے تے علاقے"}};
 const FAMOUS_PEOPLE=[
 ["🇵🇰 Quaid-e-Azam Muhammad Ali Jinnah","Pakistan ke bani. Unhon ne kaha: Kaam, kaam aur sirf kaam. Imaan, Ittehad, Tanzeem hamara usool hai."],
 ["📜 Allama Muhammad Iqbal","Shair-e-Mashriq. Unhon ne Pakistan ka khwab dekha aur naujawanon ko khudi aur mehnat ka dars diya."],
@@ -37,7 +40,7 @@ const PROVINCES=[
 ["🌲 Azad Jammu Kashmir (AJK)","Darul hukumat: Muzaffarabad. Zabaan: Pahari, Gojri, Kashmiri. Khana: rajma chawal, Kashmiri chai. Jaghen: Neelum Wadi, Rawalakot, Pir Chinasi."],
 ["🏛️ Islamabad","Pakistan ka darul hukumat. Zabaan: Urdu, English, Punjabi, Pashto. Jaghen: Faisal Masjid, Margalla, Daman-e-Koh, Lake View Park. Saaf aur sabz shehar."]];
 function renderFamous(){
- const t=FAMOUS_T[lang]||FAMOUS_T.ur, el=document.getElementById("famous");
+ const t=FAMOUS_T[lang]||FAMOUS_T.en, el=document.getElementById("famous");
  if(!el)return;
  document.getElementById("famousTitle").textContent=t.title;
  document.getElementById("famousSub").textContent=t.sub;

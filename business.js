@@ -4,7 +4,10 @@
 const BIZ_T={
 ur:{title:"Mashhoor Pakistani Business 🏭",sub:"Pakistan ki mehnat duniya bhar jati hai — kapra, chawal, aam, football, software aur bohat kuch. Ye hamari pehchan aur rozgaar hai.",sectors:"Bare shobay (sectors)",brands:"Mashhoor brands / companiyan",start:"Naye startups aur IT",tip:"Aam aadmi ke liye faida"},
 us:{title:"مشہور پاکستانی کاروبار 🏭",sub:"پاکستان کی محنت دنیا بھر جاتی ہے — کپڑا، چاول، آم، فٹ بال، سافٹ ویئر اور بہت کچھ۔",sectors:"بڑے شعبے",brands:"مشہور برانڈز / کمپنیاں",start:"نئے اسٹارٹ اپس اور آئی ٹی",tip:"عام آدمی کے لیے فائدہ"},
-en:{title:"Famous Pakistani Businesses 🏭",sub:"Pakistan's hard work reaches the world — textiles, rice, mangoes, footballs, software and much more.",sectors:"Big sectors",brands:"Famous brands / companies",start:"New startups and IT",tip:"Benefit for common people"}};
+en:{title:"Famous Pakistani Businesses 🏭",sub:"Pakistan's hard work reaches the world — textiles, rice, mangoes, footballs, software and much more.",sectors:"Big sectors",brands:"Famous brands / companies",start:"New startups and IT",tip:"Benefit for common people"},
+ps:{title:"مشهور پاکستاني سوداګري 🏭",sub:"د پاکستان زیار نړۍ ته رسېږي — ټوکر، وريجې، آم، فوټبال، سافټویر او ډېر نور.",sectors:"لویې برخې",brands:"مشهور برانډونه / شرکتونه",start:"نوي سټارټ اپ او IT",tip:"عام سړي ته ګټه"},
+sd:{title:"مشهور پاڪستاني ڪاروبار 🏭",sub:"پاڪستان جي محنت دنيا تائين پهچي ٿي — ڪپڙو، چانور، انب، فٽبال، سافٽ ويئر ۽ گهڻو ڪجهه.",sectors:"وڏا شعبا",brands:"مشهور برانڊ / ڪمپنيون",start:"نوان اسٽارٽ اپ ۽ IT",tip:"عام ماڻهوءَ لاءِ فائدو"},
+pa:{title:"مشہور پاکستانی کاروبار 🏭",sub:"پاکستان دی محنت دنیا تیکر جاندی اے — کپڑا، چاول، امب، فٹبال، سافٹ ویئر تے ہور بہت کجھ۔",sectors:"وڈے شعبے",brands:"مشہور برانڈ / کمپنیاں",start:"نویں سٹارٹ اپ تے IT",tip:"عام بندے لئی فائدہ"}};
 const BIZ_SECTORS=[
 ["🧵 Textiles (Kapra)","Faisalabad kapray ka shehar hai. Pakistan duniya ke bare kapra export karne walon me hai — bed sheet, towel, jeans, T-shirt America/Europe jati hain. Lakhon logon ko rozgaar milta hai."],
 ["⚽ Sports Goods — Sialkot","Sialkot duniya ke football banane ka markaz hai. World Cup ke football bhi yahan bane hain. Cricket bat, gloves, hockey stick bhi export hote hain."],
@@ -37,7 +40,7 @@ const BIZ_TIP=[
 ["💼 Rozgaar kahan milega","Factory, dukaan, online kaam — hunar seekhen (silai, computer, electrician, plumbing). Hunar wala kabhi bhooka nahi rehta."],
 ["🌍 Export ka matlab","Jab hamari cheez bahar bikti hai to mulk me dollar aata hai, rupiya mazboot hota hai, mehngai kam hoti hai."]];
 function renderBusiness(){
- const t=BIZ_T[typeof lang!=="undefined"?lang:"ur"]||BIZ_T.ur;
+ const t=BIZ_T[typeof lang!=="undefined"?lang:"en"]||BIZ_T.en;
  let sec=document.getElementById("bizSection");
  if(!sec){
   sec=document.createElement("section");
@@ -60,4 +63,4 @@ window.renderBusiness=renderBusiness;
 document.addEventListener("DOMContentLoaded",renderBusiness);
 if(document.readyState!=="loading")renderBusiness();
 // Language toggle par dobara render (app.js render ke baad)
-document.addEventListener("click",e=>{if(e.target&&e.target.id==="langBtn")setTimeout(renderBusiness,0)});
+document.addEventListener("change",e=>{if(e.target&&e.target.id==="langSelect")setTimeout(renderBusiness,0)});

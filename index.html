@@ -1,8 +1,8 @@
 <!doctype html>
-<html lang="ur"><head>
+<html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Pakistan Guide — Aam Aadmi Rehnuma | عام آدمی رہنما، آف لائن گائیڈ</title>
-<meta name="description" content="Muft offline guide Pakistan ke aam aadmi ke liye: FIR, CNIC, passport, challan, bijli, hospital, court, haqooq aur emergency surat-e-haal me step-by-step rehnumai. Roman Urdu, اردو اور English. Koi data collect nahi hota.">
+<title>Pakistan Guide — Common-Man Guide | عام آدمی رہنما، آف لائن گائیڈ</title>
+<meta name="description" content="Muft offline guide Pakistan ke aam aadmi ke liye: FIR, CNIC, passport, challan, bijli, hospital, court, haqooq aur emergency surat-e-haal me step-by-step rehnumai. English, Roman Urdu, اردو, پښتو, سنڌي, پنجابی. Koi data collect nahi hota.">
 <meta name="keywords" content="Pakistan guide, aam aadmi, FIR, CNIC, NADRA, passport, challan, haqooq, constitution Pakistan, emergency numbers Pakistan, 1122, 1099, FIA cyber crime, offline app, اردو گائیڈ">
 <meta name="author" content="Pakistan Guide (independent, non-government)">
 <meta name="robots" content="index,follow">
@@ -10,13 +10,13 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Pakistan Guide">
 <meta property="og:title" content="Pakistan Guide — Aam Aadmi Rehnuma">
-<meta property="og:description" content="Offline rehnumai: haqooq, sarkari idaray, roz ke maslay aur emergency scenarios — easy Roman Urdu, اردو, English.">
+<meta property="og:description" content="Offline rehnumai: haqooq, sarkari idaray, roz ke maslay aur emergency scenarios — English, easy Roman Urdu, اردو, پښتو, سنڌي, پنجابی.">
 <meta property="og:url" content="https://pakistan-guide-app.vercel.app/">
 <meta property="og:image" content="https://pakistan-guide-app.vercel.app/icons/icon-512.png">
 <meta property="og:locale" content="ur_PK">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Pakistan Guide — Aam Aadmi Rehnuma">
-<meta name="twitter:description" content="Muft offline guide: FIR, CNIC, challan, haqooq, emergency numbers. Roman Urdu / اردو / English.">
+<meta name="twitter:description" content="Muft offline guide: FIR, CNIC, challan, haqooq, emergency numbers. English / Roman Urdu / اردو / پښتو / سنڌي / پنجابی.">
 <meta name="twitter:image" content="https://pakistan-guide-app.vercel.app/icons/icon-512.png">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#073d22"><meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0d2b1a">
 <meta name="mobile-web-app-capable" content="yes">
@@ -29,20 +29,28 @@
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
 <link rel="stylesheet" href="styles.css">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebApplication","name":"Pakistan Guide — Aam Aadmi Rehnuma","url":"https://pakistan-guide-app.vercel.app/","applicationCategory":"ReferenceApplication","operatingSystem":"Any (PWA, offline)","inLanguage":["ur","en"],"offers":{"@type":"Offer","price":"0","priceCurrency":"PKR"},"description":"Free offline guide for common people in Pakistan: rights, government institutions, daily-life problem guides and emergency scenarios in easy Roman Urdu, Urdu script and English. Independent, not affiliated with any government."}
+{"@context":"https://schema.org","@type":"WebApplication","name":"Pakistan Guide — Aam Aadmi Rehnuma","url":"https://pakistan-guide-app.vercel.app/","applicationCategory":"ReferenceApplication","operatingSystem":"Any (PWA, offline)","inLanguage":["en","ur","ps","sd","pa"],"offers":{"@type":"Offer","price":"0","priceCurrency":"PKR"},"description":"Free offline guide for common people in Pakistan: rights, government institutions, daily-life problem guides and emergency scenarios in English, easy Roman Urdu, Urdu script, Pashto, Sindhi and Punjabi headings. Independent, not affiliated with any government."}
 </script>
 </head><body>
-<a class="skip" id="skipLink" href="#main">Seedha content par jayen</a>
+<a class="skip" id="skipLink" href="#main">Skip to content</a>
 <header>
-  <div class="brand"><img class="logo" src="images/logo.svg" alt="Pakistan Guide logo" width="48" height="48"><div><h1>Pakistan Guide</h1><p id="tagline">Aam aadmi rehnuma — offline bhi chalta hai</p></div></div>
-  <button id="langBtn" type="button">اردو</button>
+  <div class="brand"><img class="logo" src="images/logo.svg" alt="Pakistan Guide logo" width="48" height="48"><div><h1>Pakistan Guide</h1><p id="tagline">Common-man guide — works offline too</p></div></div>
+  <label class="langWrap"><span aria-hidden="true">🌐</span><span class="sr">Language / زبان</span>
+  <select id="langSelect" aria-label="Language / زبان">
+    <option value="en" selected>English</option>
+    <option value="ur">Roman Urdu</option>
+    <option value="us">اردو (Urdu)</option>
+    <option value="ps">پښتو (Pashto)</option>
+    <option value="sd">سنڌي (Sindhi)</option>
+    <option value="pa">پنجابی (Punjabi)</option>
+  </select></label>
 </header>
 <main id="main">
   <section class="hero" aria-labelledby="heroTitle">
-    <h2 id="heroTitle">Masla kya hai?</h2>
-    <p id="heroText">Neeche apna masla chunen. Haq, documents, kahan jana hai aur mana kare to agla step — sab easy words me.</p>
+    <h2 id="heroTitle">What is your problem?</h2>
+    <p id="heroText">Pick your problem below. Your right, documents, where to go, and next step if refused — in easy words.</p>
     <label class="sr" for="search">Search guides</label>
-    <input id="search" type="search" placeholder="Search: FIR, CNIC, bijli, passport…" autocomplete="off">
+    <input id="search" type="search" placeholder="Search: FIR, CNIC, electricity, passport…" autocomplete="off">
     <div id="cats" class="chips" role="group" aria-label="Categories"></div>
   </section>
 
@@ -101,7 +109,7 @@
     <br><a href="privacy.html" id="privacyLink">Privacy Policy</a>
   </section>
 </main>
-<footer id="footText">Pakistan Guide • Offline-first • Koi data collect nahi hota</footer>
+<footer id="footText">Pakistan Guide • Offline-first • No data is collected</footer>
 <noscript><p style="padding:16px">Is app ke liye JavaScript on karen. Emergency: Police 15, Rescue 1122, Aurat helpline 1099, Bacha helpline 1121, FIA Cyber Crime 1991.</p></noscript>
 <pre id="printArea" aria-hidden="true"></pre>
 <script src="data.js"></script><script src="scenarios.js"></script><script src="app.js"></script><script src="help.js"></script><script src="mera.js"></script><script src="blog.js"></script><script src="famous.js"></script><script src="business.js"></script><script src="achievements.js"></script><script src="leaders.js"></script><script src="mulk.js"></script><script src="nav.js"></script>

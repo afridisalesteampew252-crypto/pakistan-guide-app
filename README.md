@@ -7,9 +7,12 @@ drugs/addiction, online harassment, data leak, blackmail, public harassment,
 unlicensed pistol, murder weapon, **terror incident, fraud call, bank/wallet scam,
 child missing, domestic violence, workplace harassment**).
 
-Languages: **Roman Urdu → اردو (Urdu script, RTL) → English** toggle (top button,
-saved on device). Urdu-script mode translates all UI/headings/guide+scenario titles;
-body text stays easy Roman Urdu so everyone can read it (full Urdu body = next phase).
+Languages: **English by default**, clear 🌐 picker in header (saved on device):
+English · Roman Urdu · اردو (Urdu script) · پښتو (Pashto) · سنڌي (Sindhi) ·
+پنجابی (Punjabi, Shahmukhi). Urdu/Pashto/Sindhi/Punjabi are RTL. Headings, nav
+tabs and section titles are translated in all six; guide/scenario body text
+falls back to easy Roman Urdu/English with a note in the chosen language
+(full body translation = next phase).
 
 Live: https://pakistan-guide-app.vercel.app · Repo: github.com/afridisalesteampew252-crypto/pakistan-guide-app
 
@@ -100,4 +103,4 @@ Note: fees/rules change — confirm at NADRA / passport office / ECP / embassy.
 ## Navigation (27 Dec 2026)
 - 6 tabs bottom (mobile) / floating pill (desktop): Home, Scenario, Guide, Shikayat, Mera Pakistan, Aur/More. Har section apni view/page par, ek lambi page nahi.
 - Search header ke neeche sticky prominent; likhte hi Guide view khulta hai. Hash routing (#home #scenario #guide #shikayat #mera #more), back button + browser back.
-- Detail khule to list chup jati hai. Nav labels teeno zabanon me. Cache v14, nav.js offline list me.
+- Detail khule to list chup jati hai. Nav labels chhe zabanon me (English default). Cache v15, nav.js offline list me.
