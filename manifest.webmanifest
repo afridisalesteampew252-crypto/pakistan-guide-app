@@ -6,6 +6,12 @@
  "icons": [
   {
    "purpose": "any",
+   "sizes": "any",
+   "src": "images/logo.svg",
+   "type": "image/svg+xml"
+  },
+  {
+   "purpose": "any",
    "sizes": "192x192",
    "src": "icons/icon-192.png",
    "type": "image/png"
