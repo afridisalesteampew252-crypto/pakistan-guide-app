@@ -19,6 +19,15 @@ const LABELS={
   tiles:[["scenario","🚔","ہن مسئلہ اے","چیک پوسٹ، گرفتاری، بلیک میل — قدم قدم"],["guide","📖","رہنما پڑھو","FIR, CNIC, پاسپورٹ، بجلی"],["shikayat","✍️","شکایت لکھو","درخواست آپ بن جائے گی"],["mera","🇵🇰","میرا پاکستان","سیاحت، مشہور لوک، اوورسیز"],["more","⭐","ہور چیزاں","چنگا شہری تربیت، بلاگ، حق"]]}
 };
 const ICONS={home:"🏠",scenario:"🚔",guide:"📖",shikayat:"✍️",mera:"🇵🇰",more:"⭐"};
+const SUB={
+ en:[["heroes","🦸 Heroes"],["tourism","🏔 Tourism & Overseas"],["famous","⭐ Famous"],["business","🏭 Business"],["ach","🏆 Achievements"],["visitors","🌍 Visitors"]],
+ ur:[["heroes","🦸 Heroes"],["tourism","🏔 Tourism & Overseas"],["famous","⭐ Mashhoor"],["business","🏭 Business"],["ach","🏆 Kamyabiyan"],["visitors","🌍 Musafir"]],
+ us:[["heroes","🦸 ہیروز"],["tourism","🏔 سیاحت و اوورسیز"],["famous","⭐ مشہور"],["business","🏭 کاروبار"],["ach","🏆 کامیابیاں"],["visitors","🌍 مسافر"]],
+ ps:[["heroes","🦸 اتلان"],["tourism","🏔 ګرځندوی"],["famous","⭐ مشهور"],["business","🏭 کاروبار"],["ach","🏆 بریاوې"],["visitors","🌍 مسافر"]],
+ sd:[["heroes","🦸 هيرو"],["tourism","🏔 سياحت"],["famous","⭐ مشهور"],["business","🏭 ڪاروبار"],["ach","🏆 ڪاميابيون"],["visitors","🌍 مسافر"]],
+ pa:[["heroes","🦸 ہیرو"],["tourism","🏔 سیاحت"],["famous","⭐ مشہور"],["business","🏭 کاروبار"],["ach","🏆 کامیابیاں"],["visitors","🌍 مسافر"]]
+};
+let subCurrent="heroes";
 function L(){try{return typeof lang!=="undefined"&&LABELS[lang]?lang:"en"}catch(e){return "en"}}
 let current="home";
 
@@ -56,9 +65,19 @@ function build(){
  const cats=$("cats");if(cats&&guideSec)guideSec.insertBefore(cats,$("guides"));
  // Shikayat + sign
  move("shikayat",sectionOf("compTitle"));move("shikayat",sectionOf("signTitle"));
- // Mera Pakistan
- move("mera",sectionOf("meraTitle"));move("mera",sectionOf("famousTitle"));
- move("mera",$("bizSection"));move("mera",$("achSection"));move("mera",$("leadSection"));
+ // Mera Pakistan — sub-tabs, lambi scroll nahi: ek waqt me ek hissa
+ const meraPanels={heroes:$("heroesSection"),tourism:sectionOf("meraTitle"),famous:sectionOf("famousTitle"),
+  business:$("bizSection"),ach:$("achSection"),visitors:$("leadSection")};
+ const subBar=document.createElement("div");subBar.id="meraSubBar";subBar.className="subBar";
+ subBar.setAttribute("role","tablist");subBar.setAttribute("aria-label","My Pakistan");
+ views.mera.appendChild(subBar);
+ Object.entries(meraPanels).forEach(([k,el])=>{
+  if(!el)return;const p=document.createElement("div");p.className="subPanel";p.id="sub-"+k;
+  p.hidden=k!==subCurrent;views.mera.appendChild(p);p.appendChild(el);
+ });
+ window.goSub=function(k){subCurrent=k;
+  document.querySelectorAll(".subPanel").forEach(p=>p.hidden=p.id!=="sub-"+k);
+  renderSub();window.scrollTo({top:0,behavior:"auto"});};
  // More: acha shehri training, blog, haqooq, idaray, disclaimer
  move("more",$("shehriSection"));move("more",$("signsSection"));
  move("more",sectionOf("blogTitle"));move("more",$("blogDetail"));
@@ -102,7 +121,14 @@ function build(){
   goView(VIEWS.includes(v)?v:"home",{replace:true,noHash:true});
  });
 }
+function renderSub(){
+ const bar=$("meraSubBar");if(!bar)return;
+ bar.innerHTML=(SUB[L()]||SUB.en).map(([k,label])=>
+  `<button type="button" role="tab" class="subBtn${k===subCurrent?" active":""}" data-sub="${k}" aria-selected="${k===subCurrent}">${label}</button>`).join("");
+ bar.querySelectorAll("[data-sub]").forEach(b=>b.onclick=()=>window.goSub(b.dataset.sub));
+}
 function renderNav(){
+ renderSub();
  const t=LABELS[L()];
  document.querySelectorAll(".tabBtn").forEach(b=>{
   b.querySelector(".tabLabel").textContent=t[b.dataset.view];
