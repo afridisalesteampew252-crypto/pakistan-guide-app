@@ -104,3 +104,11 @@ Note: fees/rules change — confirm at NADRA / passport office / ECP / embassy.
 - 6 tabs bottom (mobile) / floating pill (desktop): Home, Scenario, Guide, Shikayat, Mera Pakistan, Aur/More. Har section apni view/page par, ek lambi page nahi.
 - Search header ke neeche sticky prominent; likhte hi Guide view khulta hai. Hash routing (#home #scenario #guide #shikayat #mera #more), back button + browser back.
 - Detail khule to list chup jati hai. Nav labels chhe zabanon me (English default). Cache v15, nav.js offline list me.
+
+## Acha Shehri / Good Citizen Training (27 Dec 2026)
+Section in `shehri.js`, More/Aur tab me sab se pehle: 12 daily habits
+(traffic, litter, public smoking, road crossing, queue, noise, water,
+trees, elders, public property, toilets, accident help), traffic rules
+list, ATM manners/safety, 7-day challenge (checkbox progress localStorage
+`pg-shehri-days`, sirf phone par) aur 8-question quiz with score/feedback.
+Body easy English, headings chhe zabanon me (en/ur/us/ps/sd/pa). Offline list me shamil.

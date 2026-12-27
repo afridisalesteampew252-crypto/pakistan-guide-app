@@ -234,3 +234,20 @@ body.detail-open-blogDetail #view-more>section:first-child{display:none}
   .tabLabel{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   header p{display:none}
 }
+
+/* Acha Shehri training */
+#shehriSection h4{margin:26px 0 10px;font-size:18px;font-weight:800}
+.shehriDay{display:flex;gap:12px;align-items:flex-start;cursor:pointer;min-height:56px}
+.shehriDay input{width:26px;height:26px;flex:none;margin-top:2px;accent-color:var(--green)}
+.shehriDay b{color:var(--ink)}
+.shehriOpt{min-height:48px}
+.shehriRight{background:var(--green);border-color:var(--green);color:#fff;font-weight:800}
+.shehriWrong{background:var(--amber-tint);border-color:var(--amber);color:var(--ink);font-weight:800}
+@media(prefers-color-scheme:dark){.shehriRight{color:#0d2b1a}}
+
+/* Common signs pictograms */
+#signsSection .signsH{margin:26px 0 10px;font-size:18px;font-weight:800}
+.signsGrid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
+.signCommon{text-align:center}
+.signCommon .signIcon{display:block;font-size:52px;line-height:1.2;letter-spacing:0;text-transform:none;color:inherit}
+.signCommon .signUr{font-weight:700;color:var(--green)}
