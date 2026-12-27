@@ -117,3 +117,7 @@ Body easy English, headings chhe zabanon me (en/ur/us/ps/sd/pa). Offline list me
 - My Pakistan tab ab sub-tabs me hai (Heroes / Tourism & Overseas / Famous / Business / Achievements / Visitors) — ek waqt me ek hissa, lambi scroll nahi.
 - Heroes gallery: 16 heroes (1947 se pehle + baad), 12 real photos Wikimedia Commons se, licence verify karke, credit har card par, photos `images/heroes/` me offline. Jinki free photo nahi mili (Rahmat Ali, Aziz Bhatti, Arfa Karim, Aitzaz Hasan) unka naam-card hai — koi fake tasveer nahi.
 - Cache v19.
+
+
+## Islamic Teachings (27 Dec 2026)
+My Pakistan sub-tab: safai, sach, amanat, padosi, walidain, madad, sabr, insaf, respect, mercy. Quran/Hadith references, easy meaning, no sectarian debate, not fatwa, link to Good Citizen Training. Offline cache v20.

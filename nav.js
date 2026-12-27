@@ -20,12 +20,12 @@ const LABELS={
 };
 const ICONS={home:"🏠",scenario:"🚔",guide:"📖",shikayat:"✍️",mera:"🇵🇰",more:"⭐"};
 const SUB={
- en:[["heroes","🦸 Heroes"],["tourism","🏔 Tourism & Overseas"],["famous","⭐ Famous"],["business","🏭 Business"],["ach","🏆 Achievements"],["visitors","🌍 Visitors"]],
- ur:[["heroes","🦸 Heroes"],["tourism","🏔 Tourism & Overseas"],["famous","⭐ Mashhoor"],["business","🏭 Business"],["ach","🏆 Kamyabiyan"],["visitors","🌍 Musafir"]],
- us:[["heroes","🦸 ہیروز"],["tourism","🏔 سیاحت و اوورسیز"],["famous","⭐ مشہور"],["business","🏭 کاروبار"],["ach","🏆 کامیابیاں"],["visitors","🌍 مسافر"]],
- ps:[["heroes","🦸 اتلان"],["tourism","🏔 ګرځندوی"],["famous","⭐ مشهور"],["business","🏭 کاروبار"],["ach","🏆 بریاوې"],["visitors","🌍 مسافر"]],
- sd:[["heroes","🦸 هيرو"],["tourism","🏔 سياحت"],["famous","⭐ مشهور"],["business","🏭 ڪاروبار"],["ach","🏆 ڪاميابيون"],["visitors","🌍 مسافر"]],
- pa:[["heroes","🦸 ہیرو"],["tourism","🏔 سیاحت"],["famous","⭐ مشہور"],["business","🏭 کاروبار"],["ach","🏆 کامیابیاں"],["visitors","🌍 مسافر"]]
+ en:[["heroes","🦸 Heroes"],["islam","🕌 Islamic Teachings"],["tourism","🏔 Tourism & Overseas"],["famous","⭐ Famous"],["business","🏭 Business"],["ach","🏆 Achievements"],["visitors","🌍 Visitors"]],
+ ur:[["heroes","🦸 Heroes"],["islam","🕌 Islamic Teachings"],["tourism","🏔 Tourism & Overseas"],["famous","⭐ Mashhoor"],["business","🏭 Business"],["ach","🏆 Kamyabiyan"],["visitors","🌍 Musafir"]],
+ us:[["heroes","🦸 ہیروز"],["islam","🕌 اسلامی تعلیمات"],["tourism","🏔 سیاحت و اوورسیز"],["famous","⭐ مشہور"],["business","🏭 کاروبار"],["ach","🏆 کامیابیاں"],["visitors","🌍 مسافر"]],
+ ps:[["heroes","🦸 اتلان"],["islam","🕌 اسلامي ښوونې"],["tourism","🏔 ګرځندوی"],["famous","⭐ مشهور"],["business","🏭 کاروبار"],["ach","🏆 بریاوې"],["visitors","🌍 مسافر"]],
+ sd:[["heroes","🦸 هيرو"],["islam","🕌 اسلامي تعليمات"],["tourism","🏔 سياحت"],["famous","⭐ مشهور"],["business","🏭 ڪاروبار"],["ach","🏆 ڪاميابيون"],["visitors","🌍 مسافر"]],
+ pa:[["heroes","🦸 ہیرو"],["islam","🕌 اسلامی تعلیمات"],["tourism","🏔 سیاحت"],["famous","⭐ مشہور"],["business","🏭 کاروبار"],["ach","🏆 کامیابیاں"],["visitors","🌍 مسافر"]]
 };
 let subCurrent="heroes";
 function L(){try{return typeof lang!=="undefined"&&LABELS[lang]?lang:"en"}catch(e){return "en"}}
@@ -66,7 +66,7 @@ function build(){
  // Shikayat + sign
  move("shikayat",sectionOf("compTitle"));move("shikayat",sectionOf("signTitle"));
  // Mera Pakistan — sub-tabs, lambi scroll nahi: ek waqt me ek hissa
- const meraPanels={heroes:$("heroesSection"),tourism:sectionOf("meraTitle"),famous:sectionOf("famousTitle"),
+ const meraPanels={heroes:$("heroesSection"),islam:$("islamSection"),tourism:sectionOf("meraTitle"),famous:sectionOf("famousTitle"),
   business:$("bizSection"),ach:$("achSection"),visitors:$("leadSection")};
  const subBar=document.createElement("div");subBar.id="meraSubBar";subBar.className="subBar";
  subBar.setAttribute("role","tablist");subBar.setAttribute("aria-label","My Pakistan");
