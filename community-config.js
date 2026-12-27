@@ -1,8 +1,8 @@
 // Pakistan Guide Community — Supabase config (SEPARATE free project, never Ansha/Afridi).
-// Fill these two PUBLIC values after creating the project (see supabase/SETUP.md).
-// The anon key is safe in frontend ONLY because RLS is on every table.
+// Online community ON (connected 27 Dec 2026, see supabase/SETUP.md).
+// The publishable/anon key is safe in frontend ONLY because RLS is on every table.
 // NEVER put the service_role key here.
 window.PG_COMMUNITY_CONFIG = {
-  supabaseUrl: "",      // e.g. "https://xxxxxxxxxxxx.supabase.co"
-  supabaseAnonKey: ""   // Project Settings -> API -> anon public key
+  supabaseUrl: "https://gpftujigwkdnqivzorag.supabase.co",
+  supabaseAnonKey: "sb_publishable_fsYdsU3Rym6BCG1AEdBaRA_UcXqpJLn"
 };
