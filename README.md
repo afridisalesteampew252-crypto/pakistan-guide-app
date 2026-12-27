@@ -1,0 +1,65 @@
+# Pakistan Guide — Aam Aadmi Rehnuma
+
+Offline-first PWA for common people: constitution rights, government institutions,
+emergency numbers, **35 daily-problem guides** and **21 step-by-step scenarios**
+(police check post, arrest, no licence, FIR refused, hospital, bijli, rishwat,
+drugs/addiction, online harassment, data leak, blackmail, public harassment,
+unlicensed pistol, murder weapon, **terror incident, fraud call, bank/wallet scam,
+child missing, domestic violence, workplace harassment**).
+
+Languages: **Roman Urdu → اردو (Urdu script, RTL) → English** toggle (top button,
+saved on device). Urdu-script mode translates all UI/headings/guide+scenario titles;
+body text stays easy Roman Urdu so everyone can read it (full Urdu body = next phase).
+
+Live: https://pakistan-guide-app.vercel.app · Repo: github.com/afridisalesteampew252-crypto/pakistan-guide-app
+
+**Disclaimer:** General information only, not legal advice. Independent guide,
+**not affiliated with any government**. Confirm fees/rules at the official office.
+
+## Run locally
+```bash
+cd ~/workspace/pakistan-guide-app
+python3 -m http.server 8080   # http://localhost:8080
+```
+Service worker (offline/install) needs http(s), not file://. Open once online,
+then it works fully offline. Browser menu → "Install app / Add to Home screen".
+
+## Files
+- `index.html` — shell + SEO meta/OG/Twitter/JSON-LD, skip link, ARIA landmarks
+- `data.js` — 35 guides, 10 rights, 16 institutions, 10 emergency numbers
+- `scenarios.js` — 21 scenarios, step-by-step choices (say/do/rights/next step)
+- `app.js` — search, categories, 3-language toggle + Urdu-script title maps, rendering
+- `styles.css` — mobile-first, RTL, focus-visible, reduced-motion, contrast
+- `sw.js` — offline cache (v5), cache-first
+- `manifest.webmanifest` + `icons/` — installable PWA (192/512 any, 512 maskable,
+  apple-touch 180, favicon 32 — verified PNG sizes)
+- `privacy.html` — privacy policy (no data collected, no permissions, no ads/login)
+- `PLAYSTORE-CHECKLIST.md` — Play Store / Play Protect checklist
+
+## International plan (inshallah, step by step)
+Vision: har mulk ke aam aadmi ke liye offline rehnuma — apni zaban, apna qanoon,
+apne emergency numbers. Pakistan pehla mulk hai, model yahi rahega.
+
+1. **Pakistan mazboot karo (abhi):** content lawyer/official sources se verify,
+   province-wise fees/helplines, full Urdu-script body, Pashto/Sindhi/Punjabi UI,
+   Play Store launch (checklist ready, $25 account approval pending).
+2. **Diaspora / qareebi mulk:** UAE, Saudi, UK, Canada me rehne wale Pakistanion
+   ke liye guides (visa, labour rights, consulate, remittance fraud) — audience
+   pehle se mojood hai, zaban wahi hai.
+3. **Doosre mulk (template):** har mulk = ek data pack (`data-<country>.js` +
+   `scenarios-<country>.js`): constitution rights, institutions, emergency
+   numbers, top 35 daily problems, top 20 scenarios, local language + English.
+   App shell, offline, design sab same — sirf content badalta hai.
+   Pehle candidates: Bangladesh, India, Nepal, Afghanistan (qareeb, maslay milte julte).
+4. **Har mulk ke rules:** local lawyer/NGO se content verify, "independent guide,
+   government se affiliated nahi" har jagah saaf likho, koi data collect nahi,
+   muft hamesha, ads nahi.
+5. **Growth:** community se scenarios mangwao (log apni surat-e-haal bhejen),
+   school/masjid/community centre me QR poster, WhatsApp par link share —
+   offline honay ki wajah se gaon/dehat me bhi chalegi jahan internet kamzor hai.
+
+## Next steps
+1. Content verify (fees, helplines province-wise) — lawyer / official sources.
+2. Full Urdu-script body text; phir Pashto.
+3. Play Store: TWA AAB (Bubblewrap/PWABuilder), 12 testers / 14 din closed test.
+4. Custom domain jab budget approve ho (abhi free vercel.app).

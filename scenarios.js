@@ -254,4 +254,86 @@ const SCENARIOS=[
  "end-ok":{end:true,say:"Case wakeel ke saath hai. Sach aur saboot hi rasta hai. Isi liye kisi aur ki pistol kabhi pas na rakhen.",do:["Saara saboot wakeel ko den","Court tareekhen sambhalen"]}
  }}
 
+,
+{id:"terror-incident",icon:"🆘",title:"Dhamaka / dehshat gardi ka waqia",sub:"Aas paas dhamaka ya firing ho gayi hai",
+ rights:["Jaan bachana sab se pehla haq aur farz hai","Zakhmion ko hospital pohchana, 1122/115 bulana","Gawah ke tor par sach bayan dena","Mutasir khandan ko sarkari imdad / muawza mil sakta hai, DC office se maloom karen"],
+ policeRights:["Ilaqa band kar ke talashi aur tafteesh kar sakti hai","Shak par rok kar CNIC check kar sakti hai","Saboot wali jagah se logon ko door rakh sakti hai"],
+ fines:null,start:"s1",nodes:{
+ s1:{say:"Qareeb dhamaka ya firing ki awaz ayi hai.",do:["Foran zameen par let jayen ya mazboot deewar ke peeche chupen","Bhaag kar bheed me na jayen, doosra dhamaka ho sakta hai","Sheeshon aur khirkiyon se door rahen","Mobile par video ke liye jaan khatre me na dalen"],sayThis:"Sab neeche leto, deewar ke peeche chupo!",choices:[
+   {label:"Me mehfooz hun, zakhmi paray hain",next:"s2"},{label:"Mashkook cheez / bag para hai",next:"s3"},{label:"Me khud zakhmi hun",next:"s4"}]},
+ s2:{say:"Aap mehfooz hain, aas paas zakhmi hain.",do:["1122 Rescue aur 15 police ko call karen, jagah saaf bataen","Zakhmi ko khoon rokne ke liye saaf kapra dabayen","Zakhmi ko hilaen nahi agar gardan/kamar ka shak ho","Bheed ko door rakhen, rasta ambulance ke liye khula rakhen"],sayThis:"1122? Yahan dhamaka hua hai, zakhmi hain. Jagah ye hai, jaldi ayen.",choices:[
+   {label:"Rescue / police aa gayi",next:"end-ok"},{label:"Koi nahi aa raha",next:"s5"}]},
+ s3:{say:"Mashkook bag ya cheez pari hai, koi malik nahi.",do:["Haath bilkul na lagayen, kholen nahi","Logon ko door karen, kam se kam 100 meter","15 par call kar ke jagah bataen","Photo door se le sakte hain, qareeb na jayen"],sayThis:"Sab peeche hato, is bag ko koi haath na lagaye. Police ko call kar raha hun.",choices:[
+   {label:"Police aa gayi, ilaqa band kar diya",next:"end-ok"}]},
+ s4:{say:"Aap zakhmi hain.",do:["Khoon wali jagah par kapra zor se dabayen","1122 ya qareebi banday ko awaz den","Apna naam, khoon ka group aur ghar ka number bataen","Hosh rakhen, gehri saans len"],sayThis:"Mujhe chot lagi hai, 1122 ko call karo. Mera ghar ka number ye hai.",choices:[
+   {label:"Hospital pohch gaya",next:"end-ok"}]},
+ s5:{say:"Madad der se aa rahi hai.",do:["Dobara 1122, 115 Edhi aur 15 par call karen","Zakhmi ko qareebi gari me hospital le jayen agar halat kharab hai","Raste me khoon dabaye rakhen","Hospital me waqia aur waqt bataen, MLC lazmi karwayen"],sayThis:"Zakhmi ki halat kharab hai, hum hospital le ja rahe hain. MLC bana dein.",choices:[
+   {label:"Hospital pohch gaye",next:"end-ok"}]},
+ "end-ok":{end:true,say:"Allah sab ko mehfooz rakhe. Zakhmion ka MLC aur FIR copy sambhalen, muawze aur case ke liye kaam ayegi. Sadma ho to sarkari hospital ke nafsiati doctor se milen, ye kamzori nahi.",do:["FIR aur MLC copy sambhalen","DC office se muawza/imdad maloom karen","Gawah hain to sach bayan den"]}
+ }},
+{id:"fraud-call",icon:"📞",title:"Fraud call — bank / inaam / OTP manga",sub:"Call par code ya paisay mange ja rahe hain",
+ rights:["Bank kabhi OTP, PIN ya password nahi mangta","Call band karna aap ka haq hai","Fraud ho jaye to bank aur FIA ko report ka haq hai"],
+ policeRights:["FIA Cyber Crime number aur account ki tafteesh kar sakti hai"],
+ fines:null,start:"s1",nodes:{
+ s1:{say:"Call ayi hai: 'Bank se bol rahe hain, account band ho jayega, OTP bataen' ya 'Inaam nikla hai, fees bhejen'.",do:["OTP, PIN, CNIC ki photo, card number bilkul na den","Ghabrayen nahi, yehi fraud ka tareeqa hai","Call band kar ke bank ke asal number par khud call karen"],sayThis:"Me OTP kisi ko nahi deta. Me khud bank ko call kar lunga.",choices:[
+   {label:"Call band kar di",next:"s2"},{label:"OTP / paisay de diye hain",next:"s3"}]},
+ s2:{say:"Call band kar di hai.",do:["Number block karen, screenshot save karen","Bank app me balance check karen","Ghar walon ko bataen taake wo bhi bach jayen","FIA 1991 par number report kar sakte hain"],sayThis:"Ye fraud number hai, sab block kar lo.",choices:[
+   {label:"Balance theek hai",next:"end-ok"}]},
+ s3:{say:"OTP de diya ya paisay bhej diye hain.",do:["Foran bank helpline par call kar ke account/card band karwayen","Waqt, amount aur number note karen","FIA Cyber Crime 1991 aur complaint.fia.gov.pk par shikayat karen","Bank ja kar likhi darkhwast den, raseed len"],sayThis:"Mere account se fraud hua hai, foran account band karen aur complaint number dein.",choices:[
+   {label:"Bank ne account band kar diya",next:"end-ok"}]},
+ "end-ok":{end:true,say:"Yaad rakhen: bank, FIA, police, koi bhi OTP nahi mangta. Jo mange, wo chor hai.",do:["Complaint number sambhalen","Password aur PIN badal len"]}
+ }},
+{id:"bank-scam",icon:"🏦",title:"Bank / JazzCash / EasyPaisa scam",sub:"Paisay kat gaye ya account hack ho gaya",
+ rights:["Bank se likhi shikayat aur complaint number ka haq hai","Jawab na mile to Banking Mohtasib (muft) ja sakte hain","Fraud transaction ki tafteesh ka haq hai"],
+ policeRights:["FIA account aur number ki tafteesh kar sakti hai"],
+ fines:null,start:"s1",nodes:{
+ s1:{say:"Paisay katne ka message aya hai jo aap ne nahi bheje, ya account khul nahi raha.",do:["Foran bank/wallet helpline par call karen, account freeze karwayen","App ka password badlen, doosri device se login karen","Screenshot aur transaction ID save karen"],sayThis:"Meri marzi ke baghair paisay kate hain, account freeze karen, complaint number dein.",choices:[
+   {label:"Account freeze ho gaya",next:"s2"},{label:"Bank jawab nahi de raha",next:"s3"}]},
+ s2:{say:"Account freeze ho gaya hai.",do:["Bank branch ja kar likhi darkhwast den, stamped copy len","FIA 1991 par bhi shikayat karen","Naya PIN/password rakhen, kisi ko na bataen"],sayThis:"Ye meri likhi shikayat hai, is par stamp laga kar copy dein.",choices:[
+   {label:"Shikayat darj ho gayi",next:"end-ok"},{label:"Bank paisay wapas nahi kar raha",next:"s3"}]},
+ s3:{say:"Bank taal raha hai ya paisay wapas nahi kar raha.",do:["Banking Mohtasib ko muft online shikayat karen (bankingmohtasib.gov.pk)","Saari copies, complaint number saath lagayen","FIA Cyber Crime shikayat bhi saath rakhen"],sayThis:"Bank jawab nahi de raha, me Banking Mohtasib ja raha hun.",choices:[
+   {label:"Mohtasib ko shikayat kar di",next:"end-ok"}]},
+ "end-ok":{end:true,say:"Complaint number aur copies sambhalen. Paisay wapas milna tafteesh par hai, lekin shikayat jaldi karna sab se zaroori hai.",do:["Har jawab likha hua len","PIN/OTP kabhi share na karen"]}
+ }},
+{id:"child-missing",icon:"🧒",title:"Bacha gum ho gaya hai",sub:"Bacha ghar / bazaar se nahi mil raha",
+ rights:["Police me foran report ka haq hai, intezar lazmi nahi","1121 Child Helpline muft madad deti hai","Bachay ki photo aur maloomat phailana haq hai"],
+ policeRights:["Ilaqe me talash aur CCTV check kar sakti hai","Shak par kisi ko rok kar pooch sakti hai"],
+ fines:null,start:"s1",nodes:{
+ s1:{say:"Bacha nazar nahi aa raha, waqt guzar raha hai.",do:["Foran aas paas dekhen: kamre, chhat, gali, dukaan","1121 Child Helpline aur 15 police ko call karen","Bachay ki taaza photo, kapron ka rang, umar, qad note karen"],sayThis:"Mera bacha gum hai, umar ye hai, kapray ye pehne hain. Foran madad karen.",choices:[
+   {label:"Police report ho gayi",next:"s2"},{label:"Kisi ne call kar ke paisay mange hain",next:"s3"}]},
+ s2:{say:"Report darj ho gayi hai, talash jaari hai.",do:["Photo mohallay, masjid, school, dukano par lagayen/social media par dalen","Rishtedaron aur doston ke ghar check karen","CCTV wali dukano se recording mangen, police ko bataen","Har call ka number aur waqt note karen"],sayThis:"Ye mere bachay ki photo hai, dekhen to is number par call karen.",choices:[
+   {label:"Bacha mil gaya",next:"end-ok"},{label:"Waqt guzar raha hai, khabar nahi",next:"s4"}]},
+ s3:{say:"Call ayi hai, paisay mange ja rahe hain.",do:["Foran police ko number bataen, khud paisay na bhejen","Call record karen, baat lambi rakhen taake location mile","Bachay ki awaz sunane ka kahen","Akele milne bilkul na jayen"],sayThis:"Paisay de dunga, pehle bachay ki awaz sunao. Jagah batao.",choices:[
+   {label:"Police ko bata diya",next:"s2"}]},
+ s4:{say:"Kai ghante guzar gaye, bacha nahi mila.",do:["SP office ja kar case ki progress poochhen","1121 aur Edhi / Chhipa centres me maloom karen","Hospitalon me bhi pata karen","Media/social media par photo dobara phailayen"],sayThis:"Sir, case ki progress bataen, CCTV check hua ya nahi?",choices:[
+   {label:"Talash jaari hai",next:"end-ok"}]},
+ "end-ok":{end:true,say:"Bacha mile to pehle medical check karwayen, phir police ko bataen. Gumshudgi me pehle ghante sab se qeemti hain — foran report karen, intezar na karen.",do:["Bachay ko apna number yaad karwayen","Photo hamesha mobile me rakhen"]}
+ }},
+{id:"domestic-violence",icon:"🏠",title:"Ghar me maar peet / tashadud",sub:"Shohar / ghar wala marta hai, dhamkata hai",
+ rights:["Maar peet jurm hai, rishta jurm ko nahi chupata","1099 aurat helpline muft aur khufiya hai","Medical (MLC), FIR aur tahaffuz ka haq hai","Court se protection order mil sakta hai"],
+ policeRights:["Report par karwai aur giraftari kar sakti hai","Zakhmi ko hospital bhej sakti hai"],
+ fines:null,start:"s1",nodes:{
+ s1:{say:"Ghar me maar peet ho rahi hai ya dhamki mil rahi hai.",do:["Mehfooz kamre/ghar se bahar niklen, parosi ke ghar jayen","15 police ya 1099 par call karen","Bachon ko saath mehfooz jagah le jayen","Chot ki photo len, ye saboot hai"],sayThis:"Mujhe maar para hai, mujhe tahaffuz chahiye. 1099 par call kar rahi hun.",choices:[
+   {label:"Mehfooz jagah pohch gayi",next:"s2"},{label:"Ghar se nikalna mushkil hai",next:"s3"}]},
+ s2:{say:"Aap mehfooz jagah par hain.",do:["Sarkari hospital ja kar MLC karwayen, copy len","Police me FIR darj karwayen","1099 se wakeel aur shelter home ki maloomat len","CNIC, bachon ke kagaz, zaroori cheezen saath rakhen"],sayThis:"Mera MLC bana dein aur copy dein. Me FIR karwana chahti hun.",choices:[
+   {label:"MLC aur FIR ho gayi",next:"end-ok"},{label:"Ghar walay dabao dal rahe hain",next:"s4"}]},
+ s3:{say:"Ghar se nikalna mushkil hai, nazar rakhi ja rahi hai.",do:["Kisi bharose wali saheli/parosan ko ishara/code bataen","Mobile me 1099 aur 15 save karen, mauqa milte hi call karen","Zaroori kagaz aur kuch paisay chupa kar rakhen","Chot ki photo kisi bharose walay ko bhej den"],sayThis:"(Code lafz bolen jo pehle se tay ho)",choices:[
+   {label:"Mauqa mil gaya, nikal gayi",next:"s2"}]},
+ s4:{say:"Ghar walay keh rahe hain chup karo, sulah karo.",do:["Sulah aap ki marzi hai, zabardasti nahi","Protection order ke liye wakeel/1099 se madad len","Dobara maar ho to foran 15 call karen","Apni shikayat wapas lene par majboor na hon"],sayThis:"Me apni marzi se faisla karungi. Maar dobara hui to police ko call karungi.",choices:[
+   {label:"Protection ki darkhwast de di",next:"end-ok"}]},
+ "end-ok":{end:true,say:"Aap akeli nahi hain. 1099 muft hai, wakeel aur shelter ki madad mil sakti hai. Maar sehna farz nahi hai.",do:["MLC/FIR copies sambhalen","1099 number save rakhen"]}
+ }},
+{id:"workplace-harassment",icon:"💼",title:"Daftar / kaam par harassment",sub:"Boss ya saathi tang karta hai",
+ rights:["Har daftar me harassment committee lazmi hai (2010 ka qanoon)","Likhi shikayat ka haq hai, nokri se nikalna ghair qanooni hai","Federal Ombudsman (FOSPAH) ko muft shikayat ho sakti hai"],
+ policeRights:["Sangin jurm ho to police karwai kar sakti hai"],
+ fines:null,start:"s1",nodes:{
+ s1:{say:"Kaam par gandi baaten, message, chhoona ya dhamki ho rahi hai.",do:["Saaf kahen: ye band karen, mujhe pasand nahi","Messages, email, tareekh, gawah save karen","Akele band kamre me us banday se na milen"],sayThis:"Ye baat band karen. Dobara hua to me likhi shikayat karungi/karunga.",choices:[
+   {label:"Band nahi hua",next:"s2"},{label:"Boss khud kar raha hai",next:"s3"}]},
+ s2:{say:"Harassment jaari hai.",do:["Daftar ki harassment committee ko likhi shikayat den, copy par stamp len","Saboot saath lagayen","Committee 30 din me faisla karti hai, progress poochhti rahen"],sayThis:"Ye meri likhi shikayat hai, is ki receiving dein.",choices:[
+   {label:"Committee ne karwai ki",next:"end-ok"},{label:"Committee sun nahi rahi",next:"s3"}]},
+ s3:{say:"Boss kar raha hai ya committee sun nahi rahi.",do:["Federal Ombudsman FOSPAH ko online/muft shikayat karen","1099 helpline se rehnumai len","Nokri se nikalen to ye bhi shikayat me likhen, qanoon mana karta hai"],sayThis:"Me FOSPAH ko shikayat kar rahi hun, saboot mere pas hai.",choices:[
+   {label:"Shikayat kar di",next:"end-ok"}]},
+ "end-ok":{end:true,say:"Shikayat karna aap ka haq hai, sharm ki baat nahi. Saboot sambhalen, har cheez likhi hui rakhen.",do:["Receiving copies sambhalen","Bharose walay saathi ko bataen"]}
+ }}
+
 ];

@@ -1,46 +1,71 @@
 <!doctype html>
 <html lang="ur"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Pakistan Guide — Aam Aadmi Rehnuma</title>
-<meta name="description" content="Offline guide: haqooq, sarkari idaray aur roz ke maslon ka hal. Easy Urdu / English.">
+<title>Pakistan Guide — Aam Aadmi Rehnuma | عام آدمی رہنما، آف لائن گائیڈ</title>
+<meta name="description" content="Muft offline guide Pakistan ke aam aadmi ke liye: FIR, CNIC, passport, challan, bijli, hospital, court, haqooq aur emergency surat-e-haal me step-by-step rehnumai. Roman Urdu, اردو اور English. Koi data collect nahi hota.">
+<meta name="keywords" content="Pakistan guide, aam aadmi, FIR, CNIC, NADRA, passport, challan, haqooq, constitution Pakistan, emergency numbers Pakistan, 1122, 1099, FIA cyber crime, offline app, اردو گائیڈ">
+<meta name="author" content="Pakistan Guide (independent, non-government)">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://pakistan-guide-app.vercel.app/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pakistan Guide">
+<meta property="og:title" content="Pakistan Guide — Aam Aadmi Rehnuma">
+<meta property="og:description" content="Offline rehnumai: haqooq, sarkari idaray, roz ke maslay aur emergency scenarios — easy Roman Urdu, اردو, English.">
+<meta property="og:url" content="https://pakistan-guide-app.vercel.app/">
+<meta property="og:image" content="https://pakistan-guide-app.vercel.app/icons/icon-512.png">
+<meta property="og:locale" content="ur_PK">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Pakistan Guide — Aam Aadmi Rehnuma">
+<meta name="twitter:description" content="Muft offline guide: FIR, CNIC, challan, haqooq, emergency numbers. Roman Urdu / اردو / English.">
+<meta name="twitter:image" content="https://pakistan-guide-app.vercel.app/icons/icon-512.png">
 <meta name="theme-color" content="#0b5d34">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Pakistan Guide">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icons/icon-192.png">
-<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
 <link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Pakistan Guide — Aam Aadmi Rehnuma","url":"https://pakistan-guide-app.vercel.app/","applicationCategory":"ReferenceApplication","operatingSystem":"Any (PWA, offline)","inLanguage":["ur","en"],"offers":{"@type":"Offer","price":"0","priceCurrency":"PKR"},"description":"Free offline guide for common people in Pakistan: rights, government institutions, daily-life problem guides and emergency scenarios in easy Roman Urdu, Urdu script and English. Independent, not affiliated with any government."}
+</script>
 </head><body>
+<a class="skip" id="skipLink" href="#main">Seedha content par jayen</a>
 <header>
   <div class="brand"><span class="flag" aria-hidden="true">☪</span><div><h1>Pakistan Guide</h1><p id="tagline">Aam aadmi rehnuma — offline bhi chalta hai</p></div></div>
-  <button id="langBtn" type="button">English</button>
+  <button id="langBtn" type="button">اردو</button>
 </header>
-<main>
-  <section class="hero">
+<main id="main">
+  <section class="hero" aria-labelledby="heroTitle">
     <h2 id="heroTitle">Masla kya hai?</h2>
     <p id="heroText">Neeche apna masla chunen. Haq, documents, kahan jana hai aur mana kare to agla step — sab easy words me.</p>
+    <label class="sr" for="search">Search guides</label>
     <input id="search" type="search" placeholder="Search: FIR, CNIC, bijli, passport…" autocomplete="off">
-    <div id="cats" class="chips"></div>
+    <div id="cats" class="chips" role="group" aria-label="Categories"></div>
   </section>
 
-  <section><h3 id="scenTitle">Abhi masla hai? Scenario chunen</h3>
+  <section aria-labelledby="scenTitle"><h3 id="scenTitle">Abhi masla hai? Scenario chunen</h3>
   <p class="muted" id="scenText">Surat-e-haal chunen, app step by step batayegi kya kehna hai, kya karna hai, aap ka haq aur agla step. Offline bhi chalta hai.</p>
   <div id="scenarios" class="grid"></div></section>
-  <section id="scenarioDetail" hidden></section>
+  <section id="scenarioDetail" hidden aria-live="polite"></section>
 
-  <section><h3 id="guidesTitle">Guides</h3><div id="guides" class="grid"></div>
+  <section aria-labelledby="guidesTitle"><h3 id="guidesTitle">Guides</h3><div id="guides" class="grid"></div>
   <p id="noResult" class="muted" hidden>Koi guide nahi mili. Doosra lafz likh kar dekhen.</p></section>
 
-  <section id="detail" hidden></section>
+  <section id="detail" hidden aria-live="polite"></section>
 
-  <section><h3 id="rightsTitle">Constitution — Bunyadi Haqooq</h3><div id="rights" class="list"></div></section>
-  <section><h3 id="instTitle">Sarkari Idaray</h3><div id="institutions" class="list"></div></section>
-  <section><h3 id="emgTitle">Emergency Numbers</h3><div id="emergency" class="grid emg"></div></section>
+  <section aria-labelledby="rightsTitle"><h3 id="rightsTitle">Constitution — Bunyadi Haqooq</h3><div id="rights" class="list"></div></section>
+  <section aria-labelledby="instTitle"><h3 id="instTitle">Sarkari Idaray</h3><div id="institutions" class="list"></div></section>
+  <section aria-labelledby="emgTitle"><h3 id="emgTitle">Emergency Numbers</h3><div id="emergency" class="grid emg"></div></section>
 
   <section class="note">
-    <strong>Disclaimer:</strong> Ye app sirf aam maloomat aur rehnumai ke liye hai, qanooni mashwara (legal advice) nahi.
-    Fees aur rules badal sakte hain — hamesha official office / website se confirm karen. Mushkil case me wakeel se mashwara karen.
-    <br><a href="privacy.html">Privacy Policy</a>
+    <span id="discText">Disclaimer: Ye app sirf aam maloomat aur rehnumai ke liye hai, qanooni mashwara (legal advice) nahi. Fees aur rules badal sakte hain — hamesha official office / website se confirm karen. Mushkil case me wakeel se mashwara karen.</span>
+    <br><a href="privacy.html" id="privacyLink">Privacy Policy</a>
   </section>
 </main>
-<footer>Pakistan Guide • Offline-first • Koi data collect nahi hota</footer>
+<footer id="footText">Pakistan Guide • Offline-first • Koi data collect nahi hota</footer>
+<noscript><p style="padding:16px">Is app ke liye JavaScript on karen. Emergency: Police 15, Rescue 1122, Aurat helpline 1099, Bacha helpline 1121, FIA Cyber Crime 1991.</p></noscript>
 <script src="data.js"></script><script src="scenarios.js"></script><script src="app.js"></script>
 </body></html>

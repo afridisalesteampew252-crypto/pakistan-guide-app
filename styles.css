@@ -31,3 +31,17 @@ a{color:#0b5d34;font-weight:700}
 .choices{display:grid;gap:10px}
 .choice{background:#0b5d34;color:#fff;border:0;border-radius:12px;padding:16px;font-size:17px;font-weight:700;text-align:left;cursor:pointer;min-height:52px;width:100%}
 .choice:active{opacity:.85}
+
+/* Accessibility + Urdu script (RTL) */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:-9999px;top:0;background:#fff;color:#0b5d34;padding:12px 18px;font-weight:700;z-index:20;border-radius:0 0 12px 0}
+.skip:focus{left:0}
+:focus-visible{outline:3px solid #f2b705;outline-offset:2px}
+.card,.chip,.choice,.back,#langBtn{min-height:44px}
+.muted{color:#3f5547}
+html[dir=rtl] body{font-family:"Noto Nastaliq Urdu",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:2}
+html[dir=rtl] .card,html[dir=rtl] .choice{text-align:right}
+html[dir=rtl] .sayThis{border-left:0;border-right:5px solid #0b5d34}
+html[dir=rtl] #search{text-align:right}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+@media(prefers-contrast:more){.card,.row,.hero{border-color:#0b5d34}.muted,.card p,.hero p{color:#14231a}}
