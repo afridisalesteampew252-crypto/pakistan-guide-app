@@ -282,3 +282,24 @@ body.detail-open-blogDetail #view-more>section:first-child{display:none}
 .q60Card{flex:0 0 min(82vw,320px);scroll-snap-align:start}
 .q60Card p{font-size:14.5px}
 .q60Ur{color:var(--green);font-weight:650}
+
+/* Community tab — united citizens, good works/thoughts/videos/ideas */
+.commGrid{grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
+.commCard p{font-size:15px;line-height:1.6}
+.commMeta{color:var(--muted);font-size:13.5px!important}
+.commMeta b{color:var(--ink)}
+.commCat{display:inline-block;margin-inline-start:6px;padding:2px 10px;border-radius:999px;
+  background:var(--green-tint);color:var(--green);font-weight:800;font-size:12.5px}
+.commTag{display:inline-block;padding:2px 10px;border-radius:999px;border:1.5px solid var(--line-strong);
+  color:var(--muted);font-weight:700;font-size:12.5px}
+.commBtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.commLike.on{background:var(--green);border-color:var(--green);color:#fff}
+@media(prefers-color-scheme:dark){.commLike.on{color:#0d2b1a}}
+.chip.on{background:var(--green);border-color:var(--green);color:#fff}
+@media(prefers-color-scheme:dark){.chip.on{color:#0d2b1a}}
+.commForm{display:grid;gap:12px}
+.commForm label{display:grid;gap:6px;font-weight:700;font-size:14.5px}
+.commForm input,.commForm select,.commForm textarea{font:inherit;padding:12px;border-radius:12px;
+  border:1.5px solid var(--line-strong);background:var(--surface);color:var(--ink);min-height:48px;width:100%;box-sizing:border-box}
+.commForm textarea{resize:vertical}
+@media(max-width:560px){.tabBtn{font-size:11px}.tabIcon{font-size:19px}}
