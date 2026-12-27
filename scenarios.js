@@ -120,5 +120,138 @@ const SCENARIOS=[
  s5:{say:"Kaam phir bhi nahi ho raha.",do:["Anti-Corruption Establishment ko likhi shikayat karen","Citizen Portal / helpline par complaint number len","Saari receiving sambhal kar rakhen"],sayThis:"Meri shikayat darj kar ke complaint number de dein.",choices:[
    {label:"Kaam / shikayat ho gayi",next:"end-ok"}]},
  "end-ok":{end:true,say:"Kaam ho gaya bina rishwat. Raseedain aur complaint number sambhalen.",do:["Har fees bank/app se bharen","Raseed ki photo rakhen"]}
+ }},
+{id:"drugs-checkpost",icon:"💊",title:"Check post par nasha nikla",sub:"Me sale nahi karta, addicted hun, ilaaj chahiye",
+ rights:["Article 10: giraftari ki wajah batana aur 24 ghantay me magistrate ke samne pesh karna lazmi hai","Wakeel ka haq hai, paisay na hon to sarkari wakeel muft mil sakta hai","Ghar walon ko khabar aur ek call ka haq mang sakte hain","Khali kagaz ya parhe baghair kisi bayan par sign na karen","Ilaaj ki darkhwast kar sakte hain, addicted hona mareez hona hai, wakeel court ko ye bata sakta hai"],
+ policeRights:["Talashi me nasha mile to zabt kar ke FIR darj kar sakta hai","Nasha lab test ke liye bhej sakta hai, report case me aham hoti hai","Sale ka ilzaam ho to tafteesh zyada sakht hoti hai, is liye sach aur wakeel lazmi hai"],
+ fines:["MDMA jaisi goliyan narcotics me aati hain, CNSA 1997 ke tehat case banta hai","Saza miqdar aur ilzaam (use / pas rakhna / sale) par hai, qaid aur jurmana dono ho sakte hain","Zamanat mushkil hoti hai, wakeel lazmi hai. Ye general maloomat hai, legal advice nahi"],
+ start:"s1",nodes:{
+ s1:{say:"Check post par talashi hui, jeeb se MDMA goliyan nikal ayi hain. Tum sale nahi karte, khud use karte ho, addicted ho.",do:["Bhagna, larhna ya goliyan phenkna/nigalna bilkul na karen, ye doosra jurm aur jaan ka khatra hai","Haath nazar aane wali jagah rakhen, ghabrayen nahi","Naam, CNIC bataen, baaki tafseel wakeel ke baad den"],sayThis:"Sir, me taawun kar raha hun. Me sale nahi karta, me addicted hun, mujhe ilaaj chahiye. Wakeel aur ghar call ka haq de dein.",choices:[
+   {label:"Thanay le gaye, FIR ho rahi hai",next:"s2"},{label:"Sale ka ilzaam laga rahe hain",next:"s3"},{label:"Paisay de kar chorne ka keh rahe hain",next:"s4"},{label:"Maar peet / zabardasti ho rahi hai",next:"s5"}]},
+ s2:{say:"Thanay le gaye hain, FIR darj ho rahi hai, goliyan zabt kar li hain.",do:["FIR number aur ilzaam ki dafa poochhen, copy mangen","Goliyan lab test jayengi, miqdar jo likhi hai wo note karen, ghalat miqdar par wakeel ko bataen","Parhe baghair sign na karen, khali kagaz par bilkul nahi","Ghar walon ko sach bataen, wo wakeel aur ilaaj dono me madad karenge"],sayThis:"Sir, FIR ki copy de dein. Me addicted hun, sale nahi karta. Wakeel se baat kar ke bayan dunga.",choices:[
+   {label:"Magistrate ke samne pesh karna hai",next:"s6"},{label:"Wakeel aa gaya hai",next:"s7"}]},
+ s3:{say:"Police keh rahi hai tum sale karte ho, dealer ho.",do:["Ghabra kar jhoot ya doosron ke naam na len","Saaf kahen: me use karta hun, sale nahi karta","Mobile, paisay ya cheez zabt ho to raseed/entry mangen","Wakeel ko saari sach baat bataen, ilaaj ka record ho to wo bhi"],sayThis:"Sir, me sale nahi karta, me khud addicted hun. Ilaaj karwana chahta hun, wakeel ko bula dein.",choices:[
+   {label:"Wakeel aa gaya hai",next:"s7"},{label:"Sign karne ko keh rahe hain",next:"s8"}]},
+ s4:{say:"Paisay do, chor dete hain, case nahi banega keh rahe hain.",do:["Paisay bilkul na den, ye rishwat hai aur case phir bhi ban sakta hai","Naam, badge number aur waqt note karen","Wakeel aur ghar call ka haq mangen"],sayThis:"Sir, rishwat nahi de sakta. Jo qanoon hai wo karen, wakeel aur ghar call ka haq de dein.",choices:[
+   {label:"FIR darj kar di",next:"s2"},{label:"Zabardasti kar rahe hain",next:"s5"}]},
+ s5:{say:"Maar peet ya zabardasti ho rahi hai.",do:["Haath na uthayen, chehray aur naam yaad rakhen","Magistrate ke samne chot dikhayen, medical ka kahen","Baad me SP, magistrate aur 1099 par shikayat karen"],sayThis:"Sir, me taawun kar raha hun, maarna qanoon ke khilaf hai. Medical mera haq hai.",choices:[
+   {label:"Magistrate ke samne pesh kiya",next:"s6"}]},
+ s6:{say:"24 ghantay ke andar magistrate / court ke samne pesh kar rahe hain.",do:["Judge ko short aur sach baat bataen: addicted hun, sale nahi karta, ilaaj chahiye","Wakeel na ho to sarkari wakeel mangen","Chot ho to dikhayen, medical ki darkhwast karen","Zamanat ya rehab/ilaaj ki darkhwast wakeel ke zariye karen, guarantee koi nahi"],sayThis:"Janab, me addicted hun, sale nahi karta. Mujhe ilaaj aur wakeel chahiye.",choices:[
+   {label:"Zamanat / ilaaj ka hukam mila",next:"s9"},{label:"Hirasat / jail bhej diya",next:"s7"}]},
+ s7:{say:"Wakeel aa gaya hai, case chal raha hai.",do:["Wakeel ko saari sach baat bataen, kuch na chupayen","Ilaaj shuru karen aur record rakhen, court me ye madad kar sakta hai","Court ki har tareekh par jayen, miss na karen","Nasha chorne ke liye sarkari hospital ke psychiatry / addiction ward ya ANF ke rehab centre se rabta karen"],sayThis:"Wakeel sahab, me ilaaj karwana chahta hun. Court ko ye baat bata dein.",choices:[
+   {label:"Ilaaj kahan milega?",next:"s9"}]},
+ s8:{say:"Bayan ya khali kagaz par sign karne ko keh rahe hain.",do:["Parhe baghair sign na karen","Khali kagaz par bilkul sign na karen","Jo likha hai ghalat ho to wakeel ko bataen"],sayThis:"Sir, pehle parhunga aur wakeel se poochhunga, phir sign karunga.",choices:[
+   {label:"Wakeel aa gaya hai",next:"s7"}]},
+ s9:{say:"Ilaaj ka rasta: nasha bemari hai, ilaaj se chhoot sakta hai.",do:["Sarkari baray hospital ke psychiatry / addiction ward jayen, ilaaj aam tor par sasta ya muft hota hai","ANF (Anti-Narcotics Force) ke rehab centres me bhi ilaaj hota hai, 1415 helpline par maloomat len","Ghar walon ko saath rakhen, akelay chorna mushkil hota hai","Dost aur jagah badlen jahan se nasha milta tha, mobile number block karen"],sayThis:"Doctor sahab, me nasha chorna chahta hun, ilaaj shuru kar dein.",choices:[
+   {label:"Ilaaj shuru ho gaya",next:"end-ok"}]},
+ "end-ok":{end:true,say:"Case wakeel ke saath chalega aur ilaaj saath saath. Dono ka record rakhen, court ki tareekh miss na karen. Nasha chorna mushkil hai lekin mumkin hai, madad lena kamzori nahi hai. Ye general maloomat hai, legal advice nahi, wakeel se lazmi mashwara karen.",do:["FIR copy, lab report aur ilaaj ka record sambhalen","Wakeel aur doctor dono se rabta rakhen","Dobara nasha pas na rakhen, ye doosra case banega"]}
  }}
+
+,{id:"online-harassment",icon:"📱",title:"Online harassment — unknown banda",sub:"IG / FB / TikTok par tang kar raha hai",
+ rights:["Block aur report karna aap ka haq hai, jawab dena lazmi nahi","Dhamki, photo leak ya paisay mangna PECA 2016 ke tehat jurm hai","FIA Cyber Crime 1991 aur complaint.fia.gov.pk par shikayat ka haq hai","Aurat ho to 1099 helpline, bacha/minor ho to 1121"],
+ policeRights:["FIA saboot dekh kar account/number trace kar sakti hai","Jhooti shikayat par karwai ho sakti hai, sach aur saboot den"],
+ fines:null,start:"s1",nodes:{
+ s1:{say:"Unknown banda IG/FB/TikTok par ganday messages, dhamki ya tang kar raha hai.",do:["Jawab na den, gussa na karen","Screenshot len: profile, username, link, date/time save karen, delete na karen","App ke andar report + block karen","Profile private karen, location off karen"],sayThis:"Me jawab nahi dungi/dunga. Screenshot save hai, report kar di hai.",choices:[
+   {label:"Dhamki / photo leak ki dhamki hai",next:"s2"},{label:"Paisay mang raha hai",next:"s3"},{label:"Block ke baad naye account se aa raha hai",next:"s4"}]},
+ s2:{say:"Dhamki de raha hai ya photo leak karne ka keh raha hai.",do:["Foran FIA Cyber Crime 1991 par call karen","complaint.fia.gov.pk par online shikayat karen, screenshot lagayen","Ghar me kisi bare ko bataen, akelay na sahen","Aurat: 1099, minor: 1121, fori khatra: 15"],sayThis:"Mujhe online dhamki mil rahi hai, saboot save hai. Meri shikayat darj karen.",choices:[
+   {label:"Shikayat darj ho gayi",next:"end-ok"},{label:"Photo leak ho gayi hai",next:"s5"}]},
+ s3:{say:"Paisay mang raha hai, na diye to leak/badnaam karne ki dhamki hai. Ye blackmail hai.",do:["Paisay bilkul na den, har dafa aur mange ga","Aur photos/info bilkul na bhejen","Screenshot save kar ke FIA 1991 / complaint.fia.gov.pk shikayat karen"],sayThis:"Me paisay nahi dungi/dunga. Ye blackmail hai, FIA ko shikayat kar di hai.",choices:[
+   {label:"Shikayat darj ho gayi",next:"end-ok"}]},
+ s4:{say:"Block karne par naye account bana kar phir aa raha hai.",do:["Har naye account ka screenshot + link save karen","Har account report + block karen","Profile private, followers check karen, ajnabi remove karen","FIA shikayat me saaray account link den"],sayThis:"Ye banda naye account se tang kar raha hai, saaray link saboot me hain.",choices:[
+   {label:"FIA shikayat kar di",next:"end-ok"}]},
+ s5:{say:"Photo/post leak ho gayi hai.",do:["App me report karen, remove karwayen","Link aur screenshot FIA ko den, 1991 call karen","Password change, 2FA on, sab devices se logout","Doston ko kahen share na karen, report karen"],sayThis:"Meri photo bina ijazat lagi hai, remove karen. FIA shikayat bhi kar di hai.",choices:[
+   {label:"Post remove / shikayat ho gayi",next:"end-ok"}]},
+ "end-ok":{end:true,say:"Shikayat ho gayi. Screenshot, link aur complaint number sambhalen. Jawab na den, profile private rakhen. Ye aap ki ghalti nahi, jurm karne wala wo hai.",do:["Complaint number note karen","Naya account aye to screenshot + report + FIA ko bataen"]}
+ }}
+,{id:"data-leak",icon:"🔓",title:"Private data leak ho gaya",sub:"Photo, number, CNIC ya bank data bahar gaya",
+ rights:["Bina ijazat private data/photo share karna PECA ke tehat jurm hai","App se post remove karwana aur FIA 1991 shikayat ka haq hai","Bank/CNIC data ho to bank aur NADRA ko foran bata sakte hain"],
+ policeRights:["FIA saboot aur link dekh kar karwai kar sakti hai"],
+ fines:null,start:"s1",nodes:{
+ s1:{say:"Aap ka private data, photo, number ya document leak/share ho gaya hai.",do:["Screenshot + link save karen, saboot hai","App me report karen","Password foran change, 2FA on, sab devices se logout"],sayThis:"Mera private data bina ijazat share hua hai, remove karen.",choices:[
+   {label:"Photo / video leak hai",next:"s2"},{label:"CNIC / bank data leak hai",next:"s3"},{label:"Dhamki de kar paisay mang raha hai",next:"s4"}]},
+ s2:{say:"Private photo/video leak hai.",do:["App report + FIA 1991, complaint.fia.gov.pk","Link doston ko share na karne ka kahen, report karwayen","Aurat: 1099, minor: 1121"],sayThis:"Photo bina ijazat lagi hai, FIA shikayat kar di hai, remove karen.",choices:[
+   {label:"Remove / shikayat ho gayi",next:"end-ok"}]},
+ s3:{say:"CNIC, bank ya account data leak hai.",do:["Bank ko foran call kar ke account watch/block lagwayen","NADRA ko bataen, SIM apne naam check karen (668 par CNIC bhejen)","Har account password change + 2FA on","FIA 1991 shikayat karen"],sayThis:"Mera data leak hua hai, mera account foran mehfooz karen.",choices:[
+   {label:"Bank/NADRA/FIA ko bata diya",next:"end-ok"}]},
+ s4:{say:"Data leak ki dhamki de kar paisay mang raha hai.",do:["Paisay na den, aur data na bhejen","Screenshot save, FIA 1991 shikayat","Fori khatra ho to 15"],sayThis:"Ye blackmail hai, paisay nahi milenge, FIA ko bata diya hai.",choices:[
+   {label:"Shikayat ho gayi",next:"end-ok"}]},
+ "end-ok":{end:true,say:"Qadam uth gaye. Complaint number, screenshot aur link sambhalen. Password mazboot rakhen, OTP kisi ko na den.",do:["Har account 2FA check karen","Nayi post aye to report + FIA ko link den"]}
+ }}
+,{id:"blackmail-photos",icon:"🛡️",title:"Blackmail — private photos / video",sub:"Larki ko dhamki: jo bolo wo karo warna leak",
+ rights:["Ye blackmail hai, aap ki ghalti nahi, qanoon aap ke saath hai","FIA Cyber Crime 1991, complaint.fia.gov.pk par khud shikayat kar sakti hain, ghar walon ki ijazat lazmi nahi","Aurat helpline 1099, minor ho to 1121, fori khatra ho to 15","Photo leak ho to app report + FIA se remove karwa sakti hain"],
+ policeRights:["FIA number/account trace kar ke blackmailer pakar sakti hai"],
+ fines:null,start:"s1",nodes:{
+ s1:{say:"Koi private photos/video leak karne ki dhamki de kar jo bole wo karne ko keh raha hai.",do:["Jo wo bole wo na karen, har dafa aur mange ga","Paisay ya aur photos bilkul na bhejen","Screenshot, number, username, link save karen, phir block karen","Kisi bare, dost, teacher ya wakeel ko bataen, akeli na sahen"],sayThis:"Me tumhari baat nahi manungi. Saboot save hai, FIA ko shikayat kar rahi hun.",choices:[
+   {label:"Ghar walon ko nahi bata sakti",next:"s2"},{label:"Photo leak kar di hai",next:"s3"},{label:"Milne / paisay mang raha hai",next:"s4"}]},
+ s2:{say:"Rishtedaron ko nahi bata sakti, dar hai.",do:["FIA 1991 par khud call karen, online complaint.fia.gov.pk bhi hai","1099 aurat helpline par aurat officer se baat karen","Kisi dost/teacher/wakeel ko bataen, akeli na rahen"],sayThis:"Mujhe blackmail kiya ja raha hai, meri shikayat khufiya rakhen, saboot mere pas hai.",choices:[
+   {label:"Shikayat kar di",next:"end-ok"}]},
+ s3:{say:"Photo/video leak kar di hai.",do:["App me report karen, link FIA ko den, 1991 call karen","Doston ko kahen share na karen, report karen","1099 par madad len, ye aap ki ghalti nahi"],sayThis:"Meri photo bina ijazat lagi hai, remove karen. FIA shikayat ho gayi hai.",choices:[
+   {label:"Report / shikayat ho gayi",next:"end-ok"}]},
+ s4:{say:"Milne aao ya paisay do keh raha hai.",do:["Milne bilkul na jayen, paisay na den","Screenshot save, FIA 1991 + 1099 call karen","Ghar ke qareeb aye ya fori khatra ho to 15"],sayThis:"Me nahi aungi, paisay nahi dungi. Police aur FIA ko bata diya hai.",choices:[
+   {label:"Shikayat kar di",next:"end-ok"}]},
+ "end-ok":{end:true,say:"Shikayat ho gayi, aap ne sahi qadam uthaya. Screenshot aur complaint number sambhalen, jawab na den. Blackmailer ko saza hoti hai, aap ko nahi.",do:["Naya number/account aye to screenshot + FIA ko bataen","Profile private, password change, 2FA on"]}
+ }}
+,{id:"blackmailer-relative",icon:"🏠",title:"Blackmailer rishtedar nikla",sub:"Ghar ka banda dhamki de raha hai",
+ rights:["Rishtedar hona jurm ko nahi chupata, qanoon aap ke saath hai","FIA 1991 / 1099 par khud shikayat kar sakti/sakte hain","Fori khatra ho to police 15, minor ho to 1121"],
+ policeRights:["FIA/police saboot par rishtedar ke khilaf bhi karwai kar sakti hai"],
+ fines:null,start:"s1",nodes:{
+ s1:{say:"Blackmail/harassment karne wala apna rishtedar nikla hai.",do:["Us ke saamne akeli/akela na jayen","Screenshot, message, number save karen","Ghar ke kisi bare jis par bharosa ho use bataen: maa, khala, phuphi, bara bhai"],sayThis:"Ye band karo, saboot save hai. Me bare ko aur FIA ko bata rahi/raha hun.",choices:[
+   {label:"Ghar me koi bharosay wala nahi",next:"s2"},{label:"Dhamki de raha hai",next:"s3"},{label:"Bara maan gaya, madad kar raha hai",next:"s4"}]},
+ s2:{say:"Ghar me koi sunne wala nahi hai.",do:["Seedha FIA 1991 / complaint.fia.gov.pk shikayat karen","1099 aurat helpline, minor 1121","Teacher, dost ya wakeel ko bataen"],sayThis:"Blackmailer mera rishtedar hai, ghar me madad nahi mil rahi, meri shikayat darj karen.",choices:[
+   {label:"Shikayat kar di",next:"end-ok"}]},
+ s3:{say:"Dhamki de raha hai, nuqsan ka dar hai.",do:["Mehfooz jagah jayen, akelay na rahen","Fori khatra ho to 15 call karen","Saboot kisi dost ko bhi bhej kar rakhen"],sayThis:"Mujhe khatra hai, police madad chahiye. Saboot mere pas hai.",choices:[
+   {label:"Police/FIA ko bata diya",next:"end-ok"}]},
+ s4:{say:"Ghar ka bara saath de raha hai.",do:["Bare ke saath FIA/police shikayat karen","Saboot ki copy bare ko bhi den","Blackmailer se rabta band karen"],sayThis:"Hum shikayat kar rahe hain, saboot saath hai.",choices:[
+   {label:"Shikayat ho gayi",next:"end-ok"}]},
+ "end-ok":{end:true,say:"Shikayat ho gayi. Chup rehna blackmailer ko taqat deta hai, aap ne sahi kiya. Saboot aur complaint number sambhalen.",do:["Rabta band rakhen","Nayi dhamki aye to screenshot + 15/FIA"]}
+ }}
+,{id:"public-harassment",icon:"🚶",title:"Public me harassment — aurat / bacha",sub:"Gandi nazar, peechha, chhoona, comments",
+ rights:["Awaz uthana, logon ko batana aur video banana aap ka haq hai agar mehfooz ho","Police 15, aurat helpline 1099, bacha helpline 1121","Online ho to screenshot + FIA 1991"],
+ policeRights:["Police shikayat par banday ko rok/pakar sakti hai, pehchan aur jagah bataen"],
+ fines:null,start:"s1",nodes:{
+ s1:{say:"Bazaar, bus, school ya gali me koi gandi nazar, comments, peechha ya chhoone ki koshish kar raha hai. Aurat ya minor hai.",do:["Mehfooz ho to zor se awaz uthayen, logon ko bataen","Mehfooz jagah / dukaan / logon ke paas jayen, akelay sunsan na jayen","Ho sakay to video/photo len, chehra aur kapray yaad rakhen"],sayThis:"Ruko! Ye harassment hai, log dekhen. Me police ko call kar rahi/raha hun.",choices:[
+   {label:"Peechha kar raha hai",next:"s2"},{label:"Chhoo liya / zabardasti ki",next:"s3"},{label:"Minor bacha hai",next:"s4"}]},
+ s2:{say:"Peechha kar raha hai.",do:["Mehfooz jagah ruken, ghar ka rasta foran na dikhayen","15 par call karen, jagah bataen","Kisi bare/dost ko call kar ke bulayen"],sayThis:"Mera peechha ho raha hai, me is jagah hun, police madad chahiye.",choices:[
+   {label:"Mehfooz pohanch gayi/gaya",next:"end-ok"}]},
+ s3:{say:"Chhoo liya ya zabardasti ki hai.",do:["Awaz uthayen, log jama karen","15 police, 1099 aurat helpline call karen","Thana report likhwayen, waqt/jagah/gawah note karen"],sayThis:"Is banday ne harassment ki hai, meri report likhen.",choices:[
+   {label:"Report ho gayi",next:"end-ok"}]},
+ s4:{say:"Minor bacha/bachi hai, koi tang kar raha hai.",do:["Foran bare, walidain ya teacher ko batao","Bacha helpline 1121, khatra ho to 15","Us banday ke saath akelay kabhi na jao, mithaas/tohfa na lo"],sayThis:"Mujhe ye banda tang kar raha hai, mujhe bare ko batana hai.",choices:[
+   {label:"Bare ko bata diya",next:"end-ok"}]},
+ "end-ok":{end:true,say:"Mehfooz ho gaye, yehi sab se aham hai. Report/complaint number sambhalen. Chup rehna unhe himmat deta hai, awaz uthana sahi qadam hai.",do:["Rasta/waqt badal kar mehfooz rahen","Dobara ho to video + 15/1099/1121"]}
+ }}
+,{id:"unlicensed-pistol",icon:"🔫",title:"Bina licence pistol baramad",sub:"30 bore / 9mm, safety ke liye rakhi thi",
+ rights:["Article 10: wajah batana aur 24 ghantay me magistrate ke samne pesh karna lazmi hai","Wakeel ka haq hai, sarkari wakeel muft mil sakta hai","Ghar call ka haq mang sakte hain, parhe baghair sign na karen"],
+ policeRights:["Bina licence pistol zabt kar ke FIR darj kar sakta hai","Pistol ballistic/lab test bhej sakta hai","Safety ki wajah ho tab bhi licence lazmi hai, police chor nahi sakti"],
+ fines:["30 bore / 9mm aam non-prohibited pistol hai, bina licence 7 saal tak qaid, jurmana ya dono ho sakte hain","Punjab me saza aur sakht, kam se kam 3 saal aur bara jurmana bhi ho sakta hai","Asal saza province, judge aur case par hai. General maloomat hai, legal advice nahi"],
+ start:"s1",nodes:{
+ s1:{say:"Check post / talashi me bina licence pistol nikal ayi hai. Safety ke liye rakhi thi, licence abhi nahi bana.",do:["Haath upar rakhen, pistol ko haath na lagayen, bhagen na","Naam, CNIC bataen, tafseel wakeel ke baad den","Jhoot na bolen, short sach bolen"],sayThis:"Sir, pistol meri hai, licence nahi bana. Me taawun kar raha hun, wakeel aur ghar call ka haq de dein.",choices:[
+   {label:"Thanay le gaye, FIR ho rahi hai",next:"s2"},{label:"Pistol kisi aur ki hai",next:"s3"},{label:"Paisay de kar chorne ka keh rahe hain",next:"s4"}]},
+ s2:{say:"Thanay le gaye, FIR darj ho rahi hai, pistol zabt hai.",do:["FIR number, dafa aur copy mangen","Pistol ki tafseel jo likhi hai note karen","Parhe baghair sign na karen","Ghar walon ko wakeel ka kahen"],sayThis:"Sir, FIR ki copy de dein. Wakeel se baat kar ke bayan dunga.",choices:[
+   {label:"Magistrate ke samne pesh karna hai",next:"s5"},{label:"Wakeel aa gaya hai",next:"s6"}]},
+ s3:{say:"Pistol kisi aur ki hai, aap ke pas thi.",do:["Sach bataen kis ki hai, kab aur kyun mili","Samjhen: aap par bina licence rakhne ka case phir bhi ban sakta hai","Malik par bhi case aur licence cancel ho sakta hai","Wakeel ko saari sach baat bataen"],sayThis:"Sir, pistol falan ki hai, mere pas is wajah se thi. Wakeel ko bula dein.",choices:[
+   {label:"Wakeel aa gaya hai",next:"s6"}]},
+ s4:{say:"Paisay do, chor dete hain keh rahe hain.",do:["Paisay na den, rishwat doosra jurm hai","Naam, badge, waqt note karen","Wakeel aur ghar call mangen"],sayThis:"Sir, rishwat nahi de sakta. Qanoon ke mutabiq karen, wakeel ka haq de dein.",choices:[
+   {label:"FIR darj kar di",next:"s2"}]},
+ s5:{say:"Magistrate / court ke samne pesh kar rahe hain.",do:["Judge ko short sach bataen, safety ki wajah bhi","Wakeel na ho to sarkari wakeel mangen","Zamanat ki darkhwast wakeel se karwayen"],sayThis:"Janab, licence nahi tha, ghalti hai. Wakeel chahiye, zamanat ki darkhwast hai.",choices:[
+   {label:"Zamanat / wakeel mil gaya",next:"s6"}]},
+ s6:{say:"Wakeel aa gaya hai, case chal raha hai.",do:["Wakeel ko saari sach baat bataen","Court tareekh miss na karen","Licence ke liye apply karen, bina licence pistol saath na rakhen"],sayThis:"Wakeel sahab, ye saari baat hai. Zamanat aur case ka rasta bata dein.",choices:[
+   {label:"Samajh aa gaya",next:"end-ok"}]},
+ "end-ok":{end:true,say:"Case wakeel ke saath chalega. Licence lazmi banwayen, kisi aur ki pistol kabhi pas na rakhen. Kagaz aur tareekhen sambhalen.",do:["FIR copy aur zamanat kagaz rakhen","Licence apply karen"]}
+ }}
+,{id:"murder-weapon",icon:"⚠️",title:"Pistol murder weapon nikli",sub:"Ballistic test me qatal se match",
+ rights:["Wakeel ka haq foran hai, bina wakeel tafseel na den","Article 10: wajah aur 24 ghantay me magistrate lazmi hai","Sach aur saboot hi bachayega, jhoot phansa dega"],
+ policeRights:["Ballistic match par qatal ke ilzaam me tafteesh kar sakta hai","Pistol kahan se ayi, kis ki hai, kab se pas hai, ye pooch sakta hai"],
+ fines:["Qatal ka ilzaam sab se sangin hai, umar qaid / saza-e-maut tak ja sakta hai agar sabit ho","Bina licence rakhne ka alag case bhi banta hai. General maloomat hai, legal advice nahi"],
+ start:"s1",nodes:{
+ s1:{say:"Jo pistol aap ke pas se nikli, ballistic test me murder se match kar gayi hai. Aap ne qatal nahi kiya.",do:["Ghabrayen nahi, jhoot bilkul na bolen","Wakeel foran mangen, bina wakeel tafseel na den","Yaad karen: pistol kis ne di, kab di, kahan mili, messages/gawah kon hain"],sayThis:"Sir, me ne qatal nahi kiya. Pistol mujhe falan se mili thi. Wakeel ke samne saari baat bataunga.",choices:[
+   {label:"Tafteesh me sawal ho rahe hain",next:"s2"},{label:"Wakeel aa gaya hai",next:"s3"},{label:"Sign / bayan par zor hai",next:"s4"}]},
+ s2:{say:"Police pooch rahi hai pistol kahan se ayi, kis ki hai.",do:["Sach aur short jawab, andazay na lagayen","Saboot bataen: messages, call, gawah, jagah, tareekh","Doosron ko bachane ke liye jhoot na bolen"],sayThis:"Pistol mujhe is banday se, is tareekh ko mili thi. Ye messages/gawah hain.",choices:[
+   {label:"Wakeel aa gaya hai",next:"s3"}]},
+ s3:{say:"Wakeel aa gaya hai.",do:["Wakeel ko saari sach baat aur saboot den","Ghar walon ko saboot jama karne ka kahen","Court tareekh miss na karen"],sayThis:"Wakeel sahab, me bekasoor hun, ye saara saboot hai.",choices:[
+   {label:"Case wakeel ke saath hai",next:"end-ok"}]},
+ s4:{say:"Bayan sign karne par zor diya ja raha hai.",do:["Parhe baghair sign na karen, khali kagaz bilkul nahi","Wakeel ka haq baar baar mangen","Magistrate ke samne sach bataen"],sayThis:"Sir, wakeel ke baghair bayan sign nahi karunga.",choices:[
+   {label:"Wakeel aa gaya hai",next:"s3"}]},
+ "end-ok":{end:true,say:"Case wakeel ke saath hai. Sach aur saboot hi rasta hai. Isi liye kisi aur ki pistol kabhi pas na rakhen.",do:["Saara saboot wakeel ko den","Court tareekhen sambhalen"]}
+ }}
+
 ];
