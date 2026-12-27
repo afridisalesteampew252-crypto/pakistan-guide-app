@@ -179,3 +179,15 @@ html[dir=rtl] h1,html[dir=rtl] .hero h2,html[dir=rtl] section>h3{letter-spacing:
   body>*{display:none!important}
   #printArea{display:block!important;white-space:pre-wrap;font-family:serif;font-size:14pt;line-height:1.8;padding:24px;color:#000}
 }
+
+/* Blog / articles */
+.blogCard{padding:0;overflow:hidden}
+.blogCard span,.blogCard b,.blogCard p{margin-inline:16px}
+.blogCard span{display:block;margin-top:12px}
+.blogCard p{margin-bottom:16px}
+.blogImg{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:var(--green-tint)}
+#blogDetail{background:var(--surface);border:1.5px solid var(--green);border-radius:18px;padding:22px 20px;box-shadow:var(--shadow)}
+#blogDetail h3{margin:14px 0 6px;font-size:25px;font-weight:850;letter-spacing:-.015em;text-wrap:balance}
+#blogDetail p{max-width:68ch;line-height:1.7}
+.blogHero{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:12px;margin-top:14px;background:var(--green-tint)}
+@media(max-width:560px){#blogDetail{padding:18px 15px}}

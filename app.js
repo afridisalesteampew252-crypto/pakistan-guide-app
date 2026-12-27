@@ -26,7 +26,7 @@ function render(){
  $("privacyLink").textContent=t.privacy;$("footText").textContent=t.foot;$("skipLink").textContent=t.skip;
  const cats=["All",...new Set(GUIDES.map(g=>g.cat))];
  $("cats").innerHTML=cats.map(c=>`<button class="chip ${c===cat?"active":""}" data-cat="${esc(c)}" aria-pressed="${c===cat}">${c==="All"?t.all:esc(c)}</button>`).join("");
- document.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{cat=b.dataset.cat;render()});
+ document.querySelectorAll("#cats .chip").forEach(b=>b.onclick=()=>{cat=b.dataset.cat;render()});
  const q=$("search").value.trim().toLowerCase();
  const list=GUIDES.filter(g=>(cat==="All"||g.cat===cat)&&(!q||(g.en+" "+g.ur+" "+g.cat+" "+(GUIDE_US[g.id]||"")).toLowerCase().includes(q)));
  $("noResult").hidden=list.length>0;
@@ -37,7 +37,7 @@ function render(){
  $("rights").innerHTML=RIGHTS.map(r=>`<div class="row"><b>${esc(r.art)} — ${esc(r.en)}</b><p>${esc(r.ur)}</p></div>`).join("");
  $("institutions").innerHTML=INSTITUTIONS.map(i=>`<div class="row"><b>${esc(i.name)}</b> — ${esc(i.contact)}<p>${esc(i.ur)}</p></div>`).join("");
  $("emergency").innerHTML=EMERGENCY.map(e=>`<a class="card" href="tel:${e.num}" aria-label="${esc(e.label)} ${e.num}"><span>${esc(e.label)}</span><div class="num">${e.num}</div></a>`).join("");
- if(window.renderHelp)renderHelp();if(window.renderMera)renderMera();
+ if(window.renderHelp)renderHelp();if(window.renderMera)renderMera();if(window.renderBlog)renderBlog();if(window.renderFamous)renderFamous();
 }
 function show(id){
  const g=GUIDES.find(x=>x.id===id),t=T[lang];if(!g)return;
@@ -76,6 +76,6 @@ function renderScenario(){
  el.scrollIntoView({behavior:"smooth"});$("scenH").focus({preventScroll:true});
 }
 $("search").addEventListener("input",render);
-$("langBtn").onclick=()=>{lang=lang==="ur"?"us":lang==="us"?"en":"ur";localStorage.setItem("pg-lang",lang);$("detail").hidden=true;$("scenarioDetail").hidden=true;render()};
+$("langBtn").onclick=()=>{lang=lang==="ur"?"us":lang==="us"?"en":"ur";localStorage.setItem("pg-lang",lang);$("detail").hidden=true;$("scenarioDetail").hidden=true;const bd=$("blogDetail");if(bd)bd.hidden=true;render()};
 render();
 if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(()=>{})}

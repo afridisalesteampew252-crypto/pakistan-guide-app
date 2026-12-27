@@ -35,9 +35,12 @@ then it works fully offline. Browser menu → "Install app / Add to Home screen"
   name/CNIC/date, copy/WhatsApp share/print, data stays on phone),
   sign help (PSL note, 10 common signs, officer show-card)
 - `styles.css` — mobile-first, RTL, focus-visible, reduced-motion, contrast, print letter only
-- `sw.js` — offline cache (v7), cache-first
+- `sw.js` — offline cache (v9), cache-first
 - `manifest.webmanifest` + `icons/` — installable PWA (192/512 any, 512 maskable,
   apple-touch 180, favicon 32 — verified PNG sizes)
+- `blog.js` + `images/*.svg` — 8 easy-Urdu articles (rights, check post,
+  blackmail, fraud call, women/child safety, overseas, tourism, sarkari daftar)
+  with local flat SVG covers (no hotlink, offline, ~0.5KB each), 🔊 read-aloud
 - `privacy.html` — privacy policy (no data collected, no permissions, no ads/login)
 - `PLAYSTORE-CHECKLIST.md` — Play Store / Play Protect checklist
 
@@ -85,3 +88,11 @@ Web research sources used:
 - NICOP apply online Pak-ID: https://www.urdupoint.com/business/guides/nicop-guide-overseas-pakistanis.html
 
 Note: fees/rules change — confirm at NADRA / passport office / ECP / embassy.
+
+## Audit fixes 27 Dec 2026 (blog/images/icons)
+- Category chips selector scoped to `#cats .chip` (was hijacking copy/share/
+  print/picto/speak buttons after re-render).
+- All 5 icons regenerated from one flag design (192/512/apple/favicon same art;
+  maskable full-bleed green with art in 80% safe zone).
+- Manifest theme/background aligned with styles (#073d22 / #eef3ec), added `id`.
+- Blog covers are local SVG, no external/hotlinked images anywhere in app.
