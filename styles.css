@@ -276,3 +276,9 @@ body.detail-open-blogDetail #view-more>section:first-child{display:none}
 .heroCredit a{color:var(--green)}
 @media(max-width:560px){.heroesGrid{grid-template-columns:repeat(2,1fr);gap:10px}
  .subBar{top:calc(124px + env(safe-area-inset-top))}}
+
+/* 60-Second Cards: horizontal swipe row, short Gen Z cards */
+.q60Row{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:12px 2px;-webkit-overflow-scrolling:touch}
+.q60Card{flex:0 0 min(82vw,320px);scroll-snap-align:start}
+.q60Card p{font-size:14.5px}
+.q60Ur{color:var(--green);font-weight:650}

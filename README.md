@@ -121,3 +121,11 @@ Body easy English, headings chhe zabanon me (en/ur/us/ps/sd/pa). Offline list me
 
 ## Islamic Teachings (27 Dec 2026)
 My Pakistan sub-tab: safai, sach, amanat, padosi, walidain, madad, sabr, insaf, respect, mercy. Quran/Hadith references, easy meaning, no sectarian debate, not fatwa, link to Good Citizen Training. Offline cache v20.
+
+## 60-Second Cards (27 Dec 2026)
+Home quick section (`quick60.js`, hero + quick tiles ke baad): 12 short cards,
+ek card ek minute — democracy (vote, tax/complaint), merit (sifarish, skill),
+Islam (amanat/insaf, safai), humanity (padosi, respect), modern problems
+(fake news, online scam/blackmail, climate, mind health). Har card: Know /
+Do today / Don't + Roman Urdu one-liner. Topic filter chips, swipe row.
+Headings chhe zabanon me, body easy English. Offline cache v21.

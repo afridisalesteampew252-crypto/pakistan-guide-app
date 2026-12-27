@@ -54,6 +54,7 @@ function build(){
  const move=(view,el)=>{if(el)views[view].appendChild(el)};
  // Home: hero, tasveer, mulk updates, emergency
  move("home",document.querySelector(".hero"));
+ move("home",$("quick60Section"));
  move("home",sectionOf("pictoTitle"));
  move("home",$("mulkSection"));
  move("home",sectionOf("emgTitle"));
