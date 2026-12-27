@@ -96,3 +96,8 @@ Note: fees/rules change — confirm at NADRA / passport office / ECP / embassy.
   maskable full-bleed green with art in 80% safe zone).
 - Manifest theme/background aligned with styles (#073d22 / #eef3ec), added `id`.
 - Blog covers are local SVG, no external/hotlinked images anywhere in app.
+
+## Navigation (27 Dec 2026)
+- 6 tabs bottom (mobile) / floating pill (desktop): Home, Scenario, Guide, Shikayat, Mera Pakistan, Aur/More. Har section apni view/page par, ek lambi page nahi.
+- Search header ke neeche sticky prominent; likhte hi Guide view khulta hai. Hash routing (#home #scenario #guide #shikayat #mera #more), back button + browser back.
+- Detail khule to list chup jati hai. Nav labels teeno zabanon me. Cache v14, nav.js offline list me.

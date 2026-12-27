@@ -1,0 +1,129 @@
+// Pakistan Guide — tab navigation. Sections ko alag pages/views me rakhta hai,
+// taake ek lambi page par sab dhundna na pare. Sab offline, koi data bahir nahi.
+(function(){
+"use strict";
+const $=id=>document.getElementById(id);
+const VIEWS=["home","scenario","guide","shikayat","mera","more"];
+const LABELS={
+ ur:{home:"Home",scenario:"Scenario",guide:"Guide",shikayat:"Shikayat",mera:"Mera Pakistan",more:"Aur",back:"← Wapas",quick:"Kahan jana hai? Chunen",
+  tiles:[["scenario","🚔","Abhi masla hai","Check post, giraftari, blackmail — step by step"],["guide","📖","Guide parhen","FIR, CNIC, passport, bijli — 35 guides"],["shikayat","✍️","Shikayat likhen","Darkhwast khud ban jayegi"],["mera","🇵🇰","Mera Pakistan","Tourism, mashhoor log, overseas"],["more","⭐","Aur cheezen","Blog, haqooq, sarkari idaray"]]},
+ us:{home:"ہوم",scenario:"صورتحال",guide:"رہنما",shikayat:"شکایت",mera:"میرا پاکستان",more:"مزید",back:"واپس →",quick:"کہاں جانا ہے؟ چنیں",
+  tiles:[["scenario","🚔","ابھی مسئلہ ہے","چیک پوسٹ، گرفتاری، بلیک میل — قدم بہ قدم"],["guide","📖","رہنما پڑھیں","ایف آئی آر، شناختی کارڈ، پاسپورٹ، بجلی"],["shikayat","✍️","شکایت لکھیں","درخواست خود بن جائے گی"],["mera","🇵🇰","میرا پاکستان","سیاحت، مشہور لوگ، اوورسیز"],["more","⭐","مزید چیزیں","بلاگ، حقوق، سرکاری ادارے"]]},
+ en:{home:"Home",scenario:"Scenario",guide:"Guides",shikayat:"Complaint",mera:"My Pakistan",more:"More",back:"← Back",quick:"Where do you want to go?",
+  tiles:[["scenario","🚔","Problem right now","Check post, arrest, blackmail — step by step"],["guide","📖","Read a guide","FIR, CNIC, passport, electricity — 35 guides"],["shikayat","✍️","Write complaint","Application written for you"],["mera","🇵🇰","My Pakistan","Tourism, famous people, overseas"],["more","⭐","More","Blog, rights, institutions"]]}
+};
+const ICONS={home:"🏠",scenario:"🚔",guide:"📖",shikayat:"✍️",mera:"🇵🇰",more:"⭐"};
+function L(){try{return typeof lang!=="undefined"&&LABELS[lang]?lang:"ur"}catch(e){return "ur"}}
+let current="home";
+
+function sectionOf(id){const el=$(id);return el?el.closest("section"):null}
+function build(){
+ const main=$("main");if(!main||$("view-home"))return;
+ // Search ko header ke neeche prominent sticky bar me le jayen
+ const search=$("search");
+ if(search){
+  const bar=document.createElement("div");bar.className="searchBar";bar.id="searchBar";
+  const wrap=document.createElement("div");wrap.className="searchWrap";
+  const icon=document.createElement("span");icon.className="searchIcon";icon.setAttribute("aria-hidden","true");icon.textContent="🔍";
+  wrap.appendChild(icon);wrap.appendChild(search);bar.appendChild(wrap);
+  document.querySelector("header").after(bar);
+  search.addEventListener("input",()=>{if(search.value.trim()&&current!=="guide")goView("guide",{keepFocus:true,replace:true})});
+ }
+ // Views banayen
+ const views={};
+ VIEWS.forEach(v=>{
+  const d=document.createElement("div");d.className="view";d.id="view-"+v;d.hidden=v!=="home";
+  d.setAttribute("role","tabpanel");d.setAttribute("aria-label",LABELS[L()][v]);
+  main.appendChild(d);views[v]=d;
+ });
+ const move=(view,el)=>{if(el)views[view].appendChild(el)};
+ // Home: hero, tasveer, mulk updates, emergency
+ move("home",document.querySelector(".hero"));
+ move("home",sectionOf("pictoTitle"));
+ move("home",$("mulkSection"));
+ move("home",sectionOf("emgTitle"));
+ // Scenario
+ move("scenario",sectionOf("scenTitle"));move("scenario",$("scenarioDetail"));
+ // Guide (categories bhi yahin)
+ const guideSec=sectionOf("guidesTitle");
+ move("guide",guideSec);move("guide",$("detail"));
+ const cats=$("cats");if(cats&&guideSec)guideSec.insertBefore(cats,$("guides"));
+ // Shikayat + sign
+ move("shikayat",sectionOf("compTitle"));move("shikayat",sectionOf("signTitle"));
+ // Mera Pakistan
+ move("mera",sectionOf("meraTitle"));move("mera",sectionOf("famousTitle"));
+ move("mera",$("bizSection"));move("mera",$("achSection"));move("mera",$("leadSection"));
+ // More: blog, haqooq, idaray, disclaimer
+ move("more",sectionOf("blogTitle"));move("more",$("blogDetail"));
+ move("more",sectionOf("rightsTitle"));move("more",sectionOf("instTitle"));
+ move("more",document.querySelector(".note"));
+ // Jo section reh gaya ho (naya content) wo More me, taake gum na ho
+ [...main.querySelectorAll(":scope > section")].forEach(s=>views.more.appendChild(s));
+
+ // Home quick tiles
+ const quick=document.createElement("section");quick.id="quickNav";quick.setAttribute("aria-labelledby","quickTitle");
+ views.home.insertBefore(quick,views.home.children[1]||null);
+
+ // Bottom / top navigation
+ const nav=document.createElement("nav");nav.id="tabNav";nav.setAttribute("aria-label","Pakistan Guide");
+ nav.innerHTML=VIEWS.map(v=>`<button type="button" class="tabBtn" data-view="${v}" aria-selected="${v==="home"}"><span class="tabIcon" aria-hidden="true">${ICONS[v]}</span><span class="tabLabel"></span></button>`).join("");
+ document.body.appendChild(nav);
+ nav.querySelectorAll(".tabBtn").forEach(b=>b.onclick=()=>goView(b.dataset.view));
+
+ // Back button header me
+ const back=document.createElement("button");back.id="navBack";back.type="button";back.hidden=true;
+ back.onclick=()=>{if(history.length>1)history.back();else goView("home")};
+ document.querySelector("header").prepend(back);
+
+ renderNav();
+ // Detail khule to list chupayen, sirf detail dikhe
+ [["detail","guide"],["scenarioDetail","scenario"],["blogDetail","more"]].forEach(([id])=>{
+  const el=$(id);if(!el)return;
+  new MutationObserver(()=>document.body.classList.toggle("detail-open-"+id,!el.hidden))
+   .observe(el,{attributes:true,attributeFilter:["hidden"]});
+ });
+ // Guide/scenario kahin se bhi khule, sahi view par le jayen
+ if(typeof window.show==="function"){const o=window.show;window.show=id=>{goView("guide",{replace:current==="guide"});o(id)}}
+ if(typeof window.startScenario==="function"){const o=window.startScenario;window.startScenario=id=>{goView("scenario",{replace:current==="scenario"});o(id)}}
+ // Zaban badle to nav labels bhi
+ const lb=$("langBtn");if(lb)lb.addEventListener("click",()=>setTimeout(renderNav,0));
+ // Hash se shuru karen (link share / refresh)
+ const h=(location.hash||"").replace("#","");
+ if(VIEWS.includes(h)&&h!=="home")goView(h,{replace:true});
+ window.addEventListener("popstate",()=>{
+  const v=(location.hash||"").replace("#","");
+  goView(VIEWS.includes(v)?v:"home",{replace:true,noHash:true});
+ });
+}
+function renderNav(){
+ const t=LABELS[L()];
+ document.querySelectorAll(".tabBtn").forEach(b=>{
+  b.querySelector(".tabLabel").textContent=t[b.dataset.view];
+  b.setAttribute("aria-label",t[b.dataset.view]);
+ });
+ const back=$("navBack");if(back)back.textContent=t.back;
+ const q=$("quickNav");
+ if(q)q.innerHTML=`<h3 id="quickTitle">${t.quick}</h3><div class="grid quickGrid">`+
+  t.tiles.map(([v,icon,title,sub])=>`<button type="button" class="card quickCard" data-go="${v}"><span aria-hidden="true">${icon}</span><b>${title}</b><p>${sub}</p></button>`).join("")+"</div>",
+  q.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>goView(b.dataset.go));
+}
+function goView(v,opts){
+ opts=opts||{};if(!VIEWS.includes(v))v="home";
+ current=v;
+ VIEWS.forEach(x=>{const el=$("view-"+x);if(el)el.hidden=x!==v});
+ document.querySelectorAll(".tabBtn").forEach(b=>{
+  const on=b.dataset.view===v;b.classList.toggle("active",on);b.setAttribute("aria-selected",on);
+ });
+ const back=$("navBack");if(back)back.hidden=v==="home";
+ if(!opts.noHash){
+  const url="#"+v;
+  if(opts.replace)history.replaceState({view:v},"",url);
+  else if(location.hash!==url)history.pushState({view:v},"",url);
+ }
+ if(!opts.keepFocus)window.scrollTo({top:0,behavior:"instant" in window?"instant":"auto"});
+ const view=$("view-"+v);
+ if(view&&!opts.keepFocus){const h=view.querySelector("h2,h3");if(h){h.setAttribute("tabindex","-1");h.focus({preventScroll:true})}}
+}
+window.goView=goView;
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",build);else build();
+})();
