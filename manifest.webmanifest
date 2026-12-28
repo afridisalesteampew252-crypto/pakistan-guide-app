@@ -1,7 +1,7 @@
 {
  "id": "./index.html",
  "background_color": "#eef3ec",
- "description": "Offline guide: rights, government institutions, daily-life guides and emergency scenarios in Roman Urdu, Urdu script and English.",
+ "description": "Free offline guide for common people in Pakistan: rights, institutions, daily-life guides and emergency scenarios in English, Roman Urdu, Urdu, Pashto, Sindhi and Punjabi. Independent, not affiliated with any government.",
  "display": "standalone",
  "icons": [
   {
@@ -29,7 +29,7 @@
    "type": "image/png"
   }
  ],
- "lang": "ur",
+ "lang": "en",
  "name": "Pakistan Guide — Aam Aadmi Rehnuma",
  "scope": "./",
  "short_name": "Pakistan Guide",

@@ -206,7 +206,7 @@ body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
 .searchIcon{position:absolute;inset-inline-start:14px;top:50%;transform:translateY(-50%);font-size:19px;pointer-events:none}
 .searchWrap #search{padding-inline-start:46px;border-width:2px;border-radius:14px;background:var(--surface);
   box-shadow:var(--shadow);min-height:56px}
-#tabNav{position:fixed;left:0;right:0;bottom:0;z-index:10;display:grid;grid-template-columns:repeat(6,1fr);
+#tabNav{position:fixed;left:0;right:0;bottom:0;z-index:10;display:grid;grid-template-columns:repeat(7,1fr);
   background:var(--surface);border-top:1.5px solid var(--line-strong);
   padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
 .tabBtn{background:none;border:0;border-radius:12px;color:var(--muted);font-family:inherit;
